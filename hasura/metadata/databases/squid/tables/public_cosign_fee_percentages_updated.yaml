@@ -1,0 +1,36 @@
+table:
+  name: cosign_fee_percentages_updated
+  schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - chain_id
+        - cosign_contract_address
+        - from
+        - previous_platform_fee_percentage
+        - new_platform_fee_percentage
+        - previous_artist_fee_percentage
+        - new_artist_fee_percentage
+        - cosign_fee_percentages_updated_at_tx_hash
+        - cosign_fee_percentages_updated_at_timestamp
+        - cosign_fee_percentages_updated_at_block_number
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - chain_id
+        - cosign_fee_percentages_updated_at_block_number
+        - new_artist_fee_percentage
+        - new_platform_fee_percentage
+        - previous_artist_fee_percentage
+        - previous_platform_fee_percentage
+        - cosign_contract_address
+        - cosign_fee_percentages_updated_at_tx_hash
+        - from
+        - cosign_fee_percentages_updated_at_timestamp
+      filter: {}
+      allow_aggregations: true

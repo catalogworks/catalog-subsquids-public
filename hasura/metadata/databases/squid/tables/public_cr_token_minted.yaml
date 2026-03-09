@@ -1,0 +1,48 @@
+table:
+  name: cr_token_minted
+  schema: public
+object_relationships:
+  - name: cr_token
+    using:
+      manual_configuration:
+        column_mapping:
+          chain_id: chain_id
+          contract_address: contract_address
+          token_index: token_index
+        insertion_order: null
+        remote_table:
+          name: cr_token
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - amount
+        - chain_id
+        - minted_at_block_number
+        - token_index
+        - contract_address
+        - minted_at_tx_hash
+        - minted_by
+        - recipient
+        - token_id
+        - minted_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - amount
+        - chain_id
+        - minted_at_block_number
+        - token_index
+        - contract_address
+        - minted_at_tx_hash
+        - minted_by
+        - recipient
+        - token_id
+        - minted_at_timestamp
+      filter: {}
+      allow_aggregations: true

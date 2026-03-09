@@ -1,0 +1,8 @@
+[build]
+builder = "DOCKERFILE"
+watchPatterns = ["/catalog-squid/**"]
+dockerfilePath = "catalog-squid/Dockerfile"
+
+[deploy]
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 1000

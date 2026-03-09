@@ -1,0 +1,3 @@
+function:
+  name: current_v2_auction_for_token
+  schema: public

@@ -1,0 +1,10 @@
+{
+    "name": "localarchive",
+    "private": true,
+    "scripts": {
+        "anvil:start": "bash ./entrypoint.sh"
+    },
+    "dependencies": {
+        "dotenv": "^16.0.3"
+    }
+}

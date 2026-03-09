@@ -1,0 +1,46 @@
+table:
+  name: cr_token_payout_address_updated
+  schema: public
+object_relationships:
+  - name: cr_token
+    using:
+      manual_configuration:
+        column_mapping:
+          chain_id: chain_id
+          contract_address: contract_address
+          token_index: token_index
+        insertion_order: null
+        remote_table:
+          name: cr_token
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - chain_id
+        - payout_address_updated_at_block_number
+        - token_index
+        - contract_address
+        - from
+        - payout_address
+        - payout_address_updated_at_tx_hash
+        - token_id
+        - payout_address_updated_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - chain_id
+        - payout_address_updated_at_block_number
+        - token_index
+        - contract_address
+        - from
+        - payout_address
+        - payout_address_updated_at_tx_hash
+        - token_id
+        - payout_address_updated_at_timestamp
+      filter: {}
+      allow_aggregations: true

@@ -1,0 +1,50 @@
+table:
+  name: v2_auction_created_event
+  schema: public
+object_relationships:
+  - name: v2_auction
+    using:
+      manual_configuration:
+        column_mapping:
+          auction_id: auction_id
+        insertion_order: null
+        remote_table:
+          name: v2_auction
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - auction_id
+        - block_number
+        - curator_fee_percentage
+        - duration
+        - reserve_price
+        - token_id
+        - auction_currency
+        - curator
+        - token_contract
+        - token_owner
+        - tx_hash
+        - block_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - auction_id
+        - block_number
+        - curator_fee_percentage
+        - duration
+        - reserve_price
+        - token_id
+        - auction_currency
+        - curator
+        - token_contract
+        - token_owner
+        - tx_hash
+        - block_timestamp
+      filter: {}
+      allow_aggregations: true

@@ -1,0 +1,44 @@
+table:
+  name: v3_auction_ended_event
+  schema: public
+object_relationships:
+  - name: v3_auction
+    using:
+      foreign_key_constraint_on: auction_id
+array_relationships:
+  - name: v3_auctions
+    using:
+      foreign_key_constraint_on:
+        column: finalized_at_event_id
+        table:
+          name: v3_auction
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - auction_id
+        - id
+        - block_number
+        - token_index
+        - sender
+        - token_contract
+        - token_id
+        - transaction_hash
+        - timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - auction_id
+        - id
+        - block_number
+        - token_index
+        - sender
+        - token_contract
+        - token_id
+        - transaction_hash
+        - timestamp
+      filter: {}
+      allow_aggregations: true

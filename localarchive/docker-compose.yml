@@ -1,0 +1,19 @@
+version: "3"
+
+services:
+  anvil:
+    build:
+      context: ./
+      dockerfile: ./Dockerfile
+    ports:
+      - "8545:8545"
+    environment:
+      - HOST_IP=0.0.0.0
+      - RPC_PORT=8545
+      - FORK_URL=${RPC_FORK_URL}
+      - FORK_BLOCK_NUMBER=${MIN_BLOCK_HEIGHT}
+      - MIN_BLOCK_HEIGHT=${MIN_BLOCK_HEIGHT}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+volumes:
+  db:

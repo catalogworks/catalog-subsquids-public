@@ -1,0 +1,28 @@
+table:
+  name: upgraded_event
+  schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - created_at_block_number
+        - created_at_timestamp
+        - from
+        - to
+        - transaction_hash
+        - updater
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - created_at_block_number
+        - created_at_timestamp
+        - from
+        - to
+        - transaction_hash
+        - updater
+      filter: {}
+      allow_aggregations: true

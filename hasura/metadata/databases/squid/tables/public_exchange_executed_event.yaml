@@ -1,0 +1,37 @@
+table:
+  name: exchange_executed_event
+  schema: public
+object_relationships:
+  - name: exchangeDetailByExchangeDetailsBId
+    using:
+      foreign_key_constraint_on: exchange_details_b_id
+  - name: exchange_detail
+    using:
+      foreign_key_constraint_on: exchange_details_a_id
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - exchange_details_a_id
+        - exchange_details_b_id
+        - id
+        - block_number
+        - transaction_hash
+        - user_a
+        - user_b
+        - timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - exchange_details_a_id
+        - exchange_details_b_id
+        - id
+        - block_number
+        - transaction_hash
+        - user_a
+        - user_b
+        - timestamp
+      filter: {}
+      allow_aggregations: true

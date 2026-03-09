@@ -1,0 +1,59 @@
+table:
+  name: usdc_fixed_price_controller_album_mint_config_updated
+  schema: public
+object_relationships:
+  - name: cr_album
+    using:
+      manual_configuration:
+        column_mapping:
+          album_index: album_index
+          chain_id: chain_id
+          release_contract_address: contract_address
+        insertion_order: null
+        remote_table:
+          name: cr_album
+          schema: public
+  - name: cr_contract
+    using:
+      foreign_key_constraint_on: release_contract_id
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - album_token_ids
+        - album_token_indices
+        - id
+        - release_contract_id
+        - album_index
+        - album_price
+        - chain_id
+        - updated_at_block_number
+        - album_id
+        - album_payout_address
+        - contract_address
+        - from
+        - release_contract_address
+        - updated_at_tx_hash
+        - updated_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - album_token_ids
+        - album_token_indices
+        - id
+        - release_contract_id
+        - album_index
+        - album_price
+        - chain_id
+        - updated_at_block_number
+        - album_id
+        - album_payout_address
+        - contract_address
+        - from
+        - release_contract_address
+        - updated_at_tx_hash
+        - updated_at_timestamp
+      filter: {}
+      allow_aggregations: true

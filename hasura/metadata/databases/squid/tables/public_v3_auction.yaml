@@ -1,0 +1,148 @@
+table:
+  name: v3_auction
+  schema: public
+object_relationships:
+  - name: token
+    using:
+      manual_configuration:
+        column_mapping:
+          token_contract: token_contract
+          token_index: token_index
+        insertion_order: null
+        remote_table:
+          name: token
+          schema: public
+  - name: v3_auction_bid
+    using:
+      foreign_key_constraint_on: current_bid_id
+  - name: v3_auction_canceled_event
+    using:
+      foreign_key_constraint_on: canceled_at_event_id
+  - name: v3_auction_created_event
+    using:
+      foreign_key_constraint_on: created_at_event_id
+  - name: v3_auction_ended_event
+    using:
+      foreign_key_constraint_on: finalized_at_event_id
+array_relationships:
+  - name: v3_auction_bid_events
+    using:
+      foreign_key_constraint_on:
+        column: auction_id
+        table:
+          name: v3_auction_bid_event
+          schema: public
+  - name: v3_auction_bids
+    using:
+      foreign_key_constraint_on:
+        column: auction_id
+        table:
+          name: v3_auction_bid
+          schema: public
+  - name: v3_auction_canceled_events
+    using:
+      foreign_key_constraint_on:
+        column: auction_id
+        table:
+          name: v3_auction_canceled_event
+          schema: public
+  - name: v3_auction_created_events
+    using:
+      foreign_key_constraint_on:
+        column: auction_id
+        table:
+          name: v3_auction_created_event
+          schema: public
+  - name: v3_auction_ended_events
+    using:
+      foreign_key_constraint_on:
+        column: auction_id
+        table:
+          name: v3_auction_ended_event
+          schema: public
+  - name: v3_auction_price_updated_events
+    using:
+      foreign_key_constraint_on:
+        column: auction_id
+        table:
+          name: v3_auction_price_updated_event
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - canceled_at_event_id
+        - created_at_event_id
+        - current_bid_id
+        - finalized_at_event_id
+        - id
+        - status
+        - canceled_at_block_number
+        - created_at_block_number
+        - current_bid_amount
+        - duration
+        - finalized_at_block_number
+        - finders_fee_bps
+        - listing_fee_bps
+        - reserve_price
+        - token_index
+        - canceled_at_tx_hash
+        - created_at_tx_hash
+        - currency_address
+        - current_bidder
+        - finalized_at_tx_hash
+        - finder
+        - listing_fee_recipient
+        - module_address
+        - seller
+        - seller_funds_recipient
+        - token_contract
+        - token_id
+        - winner
+        - canceled_at_timestamp
+        - created_at_timestamp
+        - expected_end_timestamp
+        - finalized_at_timestamp
+        - first_bid_timestamp
+        - start_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - canceled_at_event_id
+        - created_at_event_id
+        - current_bid_id
+        - finalized_at_event_id
+        - id
+        - status
+        - canceled_at_block_number
+        - created_at_block_number
+        - current_bid_amount
+        - duration
+        - finalized_at_block_number
+        - finders_fee_bps
+        - listing_fee_bps
+        - reserve_price
+        - token_index
+        - canceled_at_tx_hash
+        - created_at_tx_hash
+        - currency_address
+        - current_bidder
+        - finalized_at_tx_hash
+        - finder
+        - listing_fee_recipient
+        - module_address
+        - seller
+        - seller_funds_recipient
+        - token_contract
+        - token_id
+        - winner
+        - canceled_at_timestamp
+        - created_at_timestamp
+        - expected_end_timestamp
+        - finalized_at_timestamp
+        - first_bid_timestamp
+        - start_timestamp
+      filter: {}
+      allow_aggregations: true

@@ -1,0 +1,159 @@
+table:
+  name: token
+  schema: public
+object_relationships:
+  - name: cnft
+    using:
+      manual_configuration:
+        column_mapping:
+          token_contract: token_contract
+          token_index: token_index
+        insertion_order: null
+        remote_table:
+          name: cnft
+          schema: public
+  - name: media
+    using:
+      manual_configuration:
+        column_mapping:
+          token_contract: token_contract
+          token_index: token_index
+        insertion_order: null
+        remote_table:
+          name: media
+          schema: public
+  - name: token_transfer_event
+    using:
+      foreign_key_constraint_on: created_at_transfer_event_id
+array_relationships:
+  - name: cosign_tokens
+    using:
+      manual_configuration:
+        column_mapping:
+          token_contract: l1_token_address
+          token_index: l1_token_index
+        insertion_order: null
+        remote_table:
+          name: cosign_token
+          schema: public
+  - name: token_transfer_events
+    using:
+      foreign_key_constraint_on:
+        column: token_id
+        table:
+          name: token_transfer_event
+          schema: public
+  - name: v2auctions
+    using:
+      manual_configuration:
+        column_mapping:
+          token_contract: token_contract
+          token_index: token_index
+        insertion_order: null
+        remote_table:
+          name: v2_auction
+          schema: public
+  - name: v3asks
+    using:
+      manual_configuration:
+        column_mapping:
+          token_contract: token_contract
+          token_index: token_id
+        insertion_order: null
+        remote_table:
+          name: v3_ask
+          schema: public
+  - name: v3auctions
+    using:
+      manual_configuration:
+        column_mapping:
+          token_contract: token_contract
+          token_index: token_index
+        insertion_order: null
+        remote_table:
+          name: v3_auction
+          schema: public
+  - name: v3offers
+    using:
+      manual_configuration:
+        column_mapping:
+          token_contract: token_contract
+          token_index: token_id
+        insertion_order: null
+        remote_table:
+          name: v3_offer
+          schema: public
+computed_fields:
+  - name: currentV1Ask
+    definition:
+      function:
+        name: current_v1_ask_for_token
+        schema: public
+      table_argument: token_row
+  - name: currentV2Auction
+    definition:
+      function:
+        name: current_v2_auction_for_token
+        schema: public
+      table_argument: token_row
+  - name: currentV3Ask
+    definition:
+      function:
+        name: current_v3_ask_for_token
+        schema: public
+      table_argument: token_row
+  - name: currentV3Auction
+    definition:
+      function:
+        name: current_v3_auction_for_token
+        schema: public
+      table_argument: token_row
+  - name: v1asks
+    definition:
+      function:
+        name: v1_asks_for_token
+        schema: public
+      table_argument: token_row
+  - name: v1offers
+    definition:
+      function:
+        name: v1_offers_for_token
+        schema: public
+      table_argument: token_row
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - created_at_transfer_event_id
+        - id
+        - created_at_block_number
+        - token_index
+        - created_at_tx_hash
+        - creator
+        - name
+        - owner
+        - symbol
+        - token_contract
+        - token_id
+        - token_uri
+        - created_at_block_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - created_at_transfer_event_id
+        - id
+        - created_at_block_number
+        - token_index
+        - created_at_tx_hash
+        - creator
+        - name
+        - owner
+        - symbol
+        - token_contract
+        - token_id
+        - token_uri
+        - created_at_block_timestamp
+      filter: {}
+      allow_aggregations: true

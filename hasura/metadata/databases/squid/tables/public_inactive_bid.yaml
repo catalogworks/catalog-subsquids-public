@@ -1,0 +1,7 @@
+table:
+  name: inactive_bid
+  schema: public
+object_relationships:
+  - name: auction
+    using:
+      foreign_key_constraint_on: auction_id

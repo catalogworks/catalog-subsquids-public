@@ -1,0 +1,28 @@
+table:
+  name: v2_auction_approval_updated_event
+  schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - approved
+        - id
+        - block_number
+        - token_id
+        - token_contract
+        - tx_hash
+        - block_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - approved
+        - id
+        - block_number
+        - token_id
+        - token_contract
+        - tx_hash
+        - block_timestamp
+      filter: {}
+      allow_aggregations: true

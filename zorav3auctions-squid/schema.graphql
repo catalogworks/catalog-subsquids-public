@@ -1,0 +1,177 @@
+type V3Auction @entity {
+  "Auction identifier ID"
+  id: ID!
+  "Auction contract address"
+  moduleAddress: String! @index
+  "Auction currency contract address"
+  currencyAddress: String! @index
+  "Duration of the auction (epoch time)"
+  duration: BigInt! @index
+  "Auction finder address"
+  finder: String
+  "Auction finders fee in basis points"
+  findersFeeBps: BigInt
+  "current bid"
+  currentBid: V3AuctionBid
+  "Highest bidder address"
+  currentBidder: String @index
+  "listing fee in basis points"
+  listingFeeBPS: BigInt
+  "listing fee recipient address"
+  listingFeeRecipient: String
+  "Auction reserve price"
+  reservePrice: BigInt! @index
+  "Auction seller address"
+  seller: String! @index
+  "Auction seller funds recipient address"
+  sellerFundsRecipient: String! @index
+  "Auction start time (epoch time)"
+  startTimestamp: DateTime! @index
+  "Auction status"
+  status: V3AuctionStatus! @index
+  "Auction token contract address"
+  tokenContract: String! @index
+  "Auction token ID"
+  tokenId: String! @index
+  "Auction token ID (BigInt)"
+  tokenIndex: BigInt! @index
+  "address of the auction winner"
+  winner: String @index
+  "transaction hash of the auction creation"
+  createdAtTxHash: String! @index
+  "Auction bids"
+  bids: [V3AuctionBid!] @derivedFrom(field: "auction")
+  "timestamp of the auction creation"
+  createdAtTimestamp: DateTime! @index
+  "block number of the auction creation"
+  createdAtBlockNumber: BigInt! @index
+  "blocknumber of the auction finalization"
+  finalizedAtBlockNumber: BigInt @index
+  "timestamp of the auction finalization"
+  finalizedAtTimestamp: DateTime @index
+  "transaction hash of the auction finalization"
+  finalizedAtTxHash: String @index
+  "blocknumber of the auction cancellation"
+  canceledAtBlockNumber: BigInt @index
+  "timestamp of the auction cancellation"
+  canceledAtTimestamp: DateTime @index
+  "transaction hash of the auction cancellation"
+  canceledAtTxHash: String @index
+  "Auction creation event"
+  createdAtEvent: V3AuctionCreatedEvent
+  "Auction cancellation event"
+  canceledAtEvent: V3AuctionCanceledEvent
+  "Auction end event"
+  finalizedAtEvent: V3AuctionEndedEvent
+  "Auction reserve price updated events"
+  priceUpdatedEvents: [V3AuctionPriceUpdatedEvent!]
+    @derivedFrom(field: "auction")
+  "auction bid events"
+  bidEvents: [V3AuctionBidEvent!] @derivedFrom(field: "auction")
+  "current bid amount of the auction"
+  currentBidAmount: BigInt @index
+  "expected end time of the auction (epoch time)"
+  expectedEndTimestamp: DateTime @index
+  "time of the first bid (epoch time)"
+  firstBidTimestamp: DateTime @index
+}
+
+type V3AuctionBid @entity {
+  id: ID!
+  auction: V3Auction! @index
+  bidder: String! @index
+  amount: BigInt! @index
+  firstBid: Boolean! @index
+  extended: Boolean! @index
+  tokenId: String! @index
+  tokenIndex: BigInt! @index
+  tokenContract: String! @index
+  createdAtBlockNumber: BigInt! @index
+  createdAtTimestamp: DateTime! @index
+  createdAtTxHash: String! @index
+}
+
+type V3AuctionCreatedEvent @entity {
+  id: ID!
+  auction: V3Auction!
+  tokenContract: String! @index
+  tokenId: String! @index
+  tokenIndex: BigInt! @index
+  blockNumber: BigInt!
+  timestamp: DateTime!
+  transactionHash: String!
+  sender: String!
+}
+
+type V3AuctionBidEvent @entity {
+  id: ID!
+  auction: V3Auction!
+  bidder: String!
+  amount: BigInt!
+  tokenId: String! @index
+  tokenIndex: BigInt! @index
+  tokenContract: String! @index
+  firstBid: Boolean!
+  extended: Boolean!
+  blockNumber: BigInt!
+  timestamp: DateTime!
+  transactionHash: String!
+}
+
+type V3AuctionCanceledEvent @entity {
+  id: ID!
+  auction: V3Auction!
+  tokenId: String! @index
+  tokenIndex: BigInt! @index
+  tokenContract: String! @index
+  blockNumber: BigInt!
+  timestamp: DateTime!
+  transactionHash: String!
+  sender: String!
+}
+
+type V3AuctionEndedEvent @entity {
+  id: ID!
+  auction: V3Auction!
+  tokenId: String! @index
+  tokenIndex: BigInt! @index
+  tokenContract: String! @index
+  blockNumber: BigInt!
+  timestamp: DateTime!
+  transactionHash: String!
+  sender: String!
+}
+
+type V3AuctionPriceUpdatedEvent @entity {
+  id: ID!
+  auction: V3Auction!
+  tokenId: String! @index
+  tokenIndex: BigInt! @index
+  tokenContract: String! @index
+  blockNumber: BigInt!
+  timestamp: DateTime!
+  transactionHash: String!
+  reservePrice: BigInt!
+  sender: String!
+  amount: BigInt! @index
+  prevAmount: BigInt! @index
+}
+
+type V3AuctionRoyaltyPayoutEvent @entity {
+  id: ID!
+  tokenId: String! @index
+  tokenIndex: BigInt! @index
+  tokenContract: String! @index
+  blockNumber: BigInt!
+  timestamp: DateTime!
+  transactionHash: String!
+  amount: BigInt!
+  recipient: String!
+}
+
+enum V3AuctionStatus {
+  CREATED
+  CANCELED
+  FINALIZED
+  ACTIVE
+}

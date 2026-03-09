@@ -1,0 +1,33 @@
+
+
+
+type Token @entity {
+  id: ID!
+  createdAtTransferEvent: TokenTransferEvent
+  createdAtBlockNumber: BigInt @index
+  createdAtBlockTimestamp: DateTime @index
+  createdAtTxHash: String @index
+  creator: String @index
+  name: String
+  owner: String @index
+  symbol: String
+  tokenContract: String @index
+  tokenId: String @index
+  tokenURI: String
+  transferEvents: [TokenTransferEvent!]! @derivedFrom(field: "token")
+  tokenIndex: BigInt @index
+}
+
+type TokenTransferEvent @entity {
+  id: ID!
+  address: String
+  blockNumber: BigInt @index
+  blockTimestamp: DateTime @index
+  from: String
+  to: String
+  token: Token
+  tokenId: String
+  tokenContract: String
+  tokenIndex: BigInt @index
+  transactionHash: String @index
+}

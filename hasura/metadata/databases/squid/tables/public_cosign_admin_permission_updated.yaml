@@ -1,0 +1,34 @@
+table:
+  name: cosign_admin_permission_updated
+  schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - chain_id
+        - cosign_admin_permission_updated_at_block_number
+        - new_admin_permission
+        - previous_admin_permission
+        - cosign_admin_permission_updated_at_tx_hash
+        - cosign_contract_address
+        - from
+        - permitting_address
+        - cosign_admin_permission_updated_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - chain_id
+        - cosign_admin_permission_updated_at_block_number
+        - new_admin_permission
+        - previous_admin_permission
+        - cosign_admin_permission_updated_at_tx_hash
+        - cosign_contract_address
+        - from
+        - permitting_address
+        - cosign_admin_permission_updated_at_timestamp
+      filter: {}
+      allow_aggregations: true

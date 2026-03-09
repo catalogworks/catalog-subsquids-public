@@ -1,0 +1,115 @@
+table:
+  name: auction
+  schema: public
+object_relationships:
+  - name: auctionCanceledEvent
+    using:
+      manual_configuration:
+        column_mapping:
+          index_token_id: token_id
+          token_contract: token_contract
+        insertion_order: null
+        remote_table:
+          name: auction_canceled_event
+          schema: public
+  - name: auctionCreatedEvent
+    using:
+      manual_configuration:
+        column_mapping:
+          index_token_id: token_id
+          token_contract: token_contract
+        insertion_order: null
+        remote_table:
+          name: auction_created_event
+          schema: public
+  - name: auctionEndedEvent
+    using:
+      manual_configuration:
+        column_mapping:
+          index_token_id: token_id
+          token_contract: token_contract
+        insertion_order: null
+        remote_table:
+          name: auction_ended_event
+          schema: public
+  - name: auction_token
+    using:
+      foreign_key_constraint_on: token_id
+  - name: bid
+    using:
+      foreign_key_constraint_on: current_bid_id
+  - name: cnft
+    using:
+      manual_configuration:
+        column_mapping:
+          index_token_id: index
+          token_contract: token_contract
+        insertion_order: null
+        remote_table:
+          name: cnft
+          schema: public
+  - name: media
+    using:
+      manual_configuration:
+        column_mapping:
+          index_token_id: index
+          token_contract: token_contract
+        insertion_order: null
+        remote_table:
+          name: media
+          schema: public
+array_relationships:
+  - name: auctionApprovalEvents
+    using:
+      manual_configuration:
+        column_mapping:
+          index_token_id: token_id
+          token_contract: token_contract
+        insertion_order: null
+        remote_table:
+          name: auction_approval_updated_event
+          schema: public
+  - name: auctionBidEvents
+    using:
+      manual_configuration:
+        column_mapping:
+          index_token_id: token_id
+          token_contract: token_contract
+        insertion_order: null
+        remote_table:
+          name: auction_bid_event
+          schema: public
+  - name: auctionDurationExtendedEvents
+    using:
+      manual_configuration:
+        column_mapping:
+          index_token_id: token_id
+          token_contract: token_contract
+        insertion_order: null
+        remote_table:
+          name: auction_duration_extended_event
+          schema: public
+  - name: auctionReservePriceUpdatedEvents
+    using:
+      manual_configuration:
+        column_mapping:
+          index_token_id: token_id
+          token_contract: token_contract
+        insertion_order: null
+        remote_table:
+          name: auction_reserve_price_updated_event
+          schema: public
+  - name: bids
+    using:
+      foreign_key_constraint_on:
+        column: auction_id
+        table:
+          name: bid
+          schema: public
+  - name: inactive_bids
+    using:
+      foreign_key_constraint_on:
+        column: auction_id
+        table:
+          name: inactive_bid
+          schema: public

@@ -1,0 +1,17 @@
+#!/bin/bash
+
+
+DUMP_PATH="./hasura/Docker/docker-entrypoint-initdb.d/"
+DUMP_FILE="latest.dump"
+
+
+AWS_S3_BUCKET=$AWS_S3_BUCKET
+AWS_S3_REGION=$AWS_S3_REGION
+AWS_S3_ENDPOINT=$AWS_S3_ENDPOINT
+AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+BACKUP_DATABASE_URL=$DATABASE_URL
+
+
+catalogdb-cli local-backup -o $DUMP_PATH -f $DUMP_FILE --use-docker-fallback
+

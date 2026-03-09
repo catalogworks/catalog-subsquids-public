@@ -1,0 +1,32 @@
+table:
+  name: media_transfer
+  schema: public
+object_relationships:
+  - name: medium
+    using:
+      foreign_key_constraint_on: media_id
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - media_id
+        - created_at_block_number
+        - from
+        - to
+        - transaction_hash
+        - created_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - media_id
+        - created_at_block_number
+        - from
+        - to
+        - transaction_hash
+        - created_at_timestamp
+      filter: {}
+      allow_aggregations: true

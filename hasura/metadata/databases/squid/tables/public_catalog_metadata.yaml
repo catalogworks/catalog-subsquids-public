@@ -1,0 +1,53 @@
+table:
+  name: catalog_metadata
+  schema: public
+array_relationships:
+  - name: cnfts
+    using:
+      foreign_key_constraint_on:
+        column: catalog_metadata_id
+        table:
+          name: cnft
+          schema: public
+  - name: cosign_tokens
+    using:
+      foreign_key_constraint_on:
+        column: catalog_metadata_id
+        table:
+          name: cosign_token
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - duration
+        - animation_url
+        - artist
+        - description
+        - external_url
+        - image
+        - lossless_audio
+        - mime_type
+        - name
+        - title
+        - version
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - duration
+        - animation_url
+        - artist
+        - description
+        - external_url
+        - image
+        - lossless_audio
+        - mime_type
+        - name
+        - title
+        - version
+      filter: {}
+      allow_aggregations: true

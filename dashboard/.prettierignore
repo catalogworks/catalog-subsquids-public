@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+.vscode
+public
+yarn.lock
+yarn-error.log
+package.json
+src/types/__generated__

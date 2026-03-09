@@ -1,0 +1,32 @@
+table:
+  name: v3_auction_royalty_payout_event
+  schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - amount
+        - block_number
+        - token_index
+        - recipient
+        - token_contract
+        - token_id
+        - transaction_hash
+        - timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - amount
+        - block_number
+        - token_index
+        - recipient
+        - token_contract
+        - token_id
+        - transaction_hash
+        - timestamp
+      filter: {}
+      allow_aggregations: true

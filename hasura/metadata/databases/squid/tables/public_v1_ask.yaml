@@ -1,0 +1,56 @@
+table:
+  name: v1_ask
+  schema: public
+object_relationships:
+  - name: media
+    using:
+      foreign_key_constraint_on: media_id
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - media_id
+        - status
+        - amount
+        - canceled_at_block_number
+        - created_at_block_number
+        - finalized_at_block_number
+        - token_index
+        - buyer
+        - canceled_at_tx_hash
+        - created_at_tx_hash
+        - currency_address
+        - finalized_at_tx_hash
+        - seller
+        - token_contract
+        - token_id
+        - canceled_at_timestamp
+        - created_at_timestamp
+        - finalized_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - media_id
+        - status
+        - amount
+        - canceled_at_block_number
+        - created_at_block_number
+        - finalized_at_block_number
+        - token_index
+        - buyer
+        - canceled_at_tx_hash
+        - created_at_tx_hash
+        - currency_address
+        - finalized_at_tx_hash
+        - seller
+        - token_contract
+        - token_id
+        - canceled_at_timestamp
+        - created_at_timestamp
+        - finalized_at_timestamp
+      filter: {}
+      allow_aggregations: true

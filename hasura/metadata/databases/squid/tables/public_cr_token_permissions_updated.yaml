@@ -1,0 +1,52 @@
+table:
+  name: cr_token_permissions_updated
+  schema: public
+object_relationships:
+  - name: cr_token
+    using:
+      manual_configuration:
+        column_mapping:
+          chain_id: chain_id
+          contract_address: contract_address
+          token_index: token_index
+        insertion_order: null
+        remote_table:
+          name: cr_token
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - auth_scope
+        - permission_scope_value
+        - id
+        - chain_id
+        - permission_scope
+        - token_index
+        - updated_at_block_number
+        - contract_address
+        - from
+        - operator
+        - token_id
+        - updated_at_tx_hash
+        - updated_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - auth_scope
+        - permission_scope_value
+        - id
+        - chain_id
+        - permission_scope
+        - token_index
+        - updated_at_block_number
+        - contract_address
+        - from
+        - operator
+        - token_id
+        - updated_at_tx_hash
+        - updated_at_timestamp
+      filter: {}
+      allow_aggregations: true

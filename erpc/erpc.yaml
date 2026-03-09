@@ -1,0 +1,367 @@
+logLevel: info  
+
+# Server configuration
+server:
+  httpHostV4: "[::]"
+  httpPortV4: 4000
+  httpHostV6: "[::]"
+  maxTimeout: 60s      # Increased for indexer operations
+  readTimeout: 30s
+  writeTimeout: 45s
+  enableGzip: true
+  waitBeforeShutdown: 30s
+  waitAfterShutdown: 30s
+
+# Metrics for monitoring (highly recommended for indexers)
+metrics:
+  enabled: true
+  listenV4: true
+  hostV4: 0.0.0.0
+  listenV6: true
+  hostV6: "[::]"
+  port: 4001
+  errorLabelMode: "verbose"
+
+# Database configuration for caching
+database:
+  evmJsonRpcCache:
+    connectors:
+      # In-memory cache for recent/unfinalized data
+      - id: memory-cache
+        driver: memory
+        memory:
+          maxItems: 50000  # Adjust based on your RAM availability
+      
+      # Optional: Add Redis/PostgreSQL for persistent caching
+      # Uncomment and configure if you want persistent cache across restarts
+      # - id: redis-cache
+      #   driver: redis
+      #   redis:
+      #     addr: redis://localhost:6379
+      #     db: 0
+      
+      # - id: postgres-cache
+      #   driver: postgresql
+      #   postgresql:
+      #     connectionUri: postgres://user:pass@localhost:5432/erpc_cache
+      #     table: rpc_cache
+
+    policies:
+      # Cache finalized data forever in memory (or persistent storage)
+      - network: "*"
+        method: "*"
+        finality: finalized
+        connector: memory-cache  # Change to redis-cache or postgres-cache for persistence
+        ttl: 0  # 0 = forever, since finalized data never changes
+      
+      # Cache unfinalized/recent data briefly
+      - network: "*"
+        method: "*"
+        finality: unfinalized
+        connector: memory-cache
+        ttl: 5s
+      
+      # Cache realtime data (block numbers, gas prices) very briefly
+      - network: "*"
+        method: "*"
+        finality: realtime
+        connector: memory-cache
+        ttl: 2s
+      
+      # Cache unknown finality data briefly
+      - network: "*"
+        method: "*"
+        finality: unknown
+        connector: memory-cache
+        ttl: 10s
+      
+      # Cache eth_getLogs finalized data forever 
+      - network: "evm:8453|evm:84532|evm:1"  # Base, Base Sepolia, Ethereum
+        method: "eth_getLogs"
+        finality: finalized
+        connector: memory-cache  # Use persistent storage for production
+        ttl: 0
+
+# Projects configuration
+projects:
+  - id: main
+    
+    # Configure each network with proper integrity checks and failsafe policies
+    networks:
+      # Ethereum Mainnet (chainId: 1)
+      - architecture: evm
+        evm:
+          chainId: 1
+          # Finality depth for Ethereum (typically 64+ blocks for safety)
+          fallbackFinalityDepth: 128
+          # Integrity checks for eth_getLogs and block methods
+          integrity:
+            enforceHighestBlock: false
+            # CRITICAL: Ensure eth_getLogs only goes to upstreams with the requested blocks
+            enforceGetLogsBlockRange: false
+        
+        # Network-level failsafe policies (applies to entire request lifecycle)
+        failsafe:
+          - matchMethod: "*"
+            timeout:
+              duration: 60s  # Total timeout including all retries
+            retry:
+              maxAttempts: 10  # Retry up to 5 times for indexer reliability
+              delay: 500ms
+              backoffMaxDelay: 5s
+              backoffFactor: 1.5
+              jitter: 50ms
+            hedge:
+              # Start parallel request if first one is slow
+              delay: 100ms
+              maxCount: 4
+          
+          # Special policy for eth_getLogs (most critical for indexers)
+          - matchMethod: "eth_getLogs"
+            timeout:
+              duration: 90s
+            retry:
+              maxAttempts: 15  # More retries for getLogs
+              delay: 500ms
+              backoffMaxDelay: 5s
+              backoffFactor: 1.3
+              jitter: 50ms
+            hedge:
+              delay: 100ms
+              maxCount: 5
+
+      # Base Mainnet (chainId: 8453)
+      - architecture: evm
+        evm:
+          chainId: 8453
+          # Base has ~2 second block time
+          fallbackFinalityDepth: 100
+          integrity:
+            enforceHighestBlock: false
+            enforceGetLogsBlockRange: true
+        
+        failsafe:
+          - matchMethod: "*"
+            timeout:
+              duration: 60s
+            retry:
+              maxAttempts: 10
+              delay: 100ms
+              backoffMaxDelay: 2s
+              backoffFactor: 1.5
+              jitter: 50ms
+            hedge:
+              delay: 500ms
+              maxCount: 4
+          
+          - matchMethod: "eth_getLogs"
+            timeout:
+              duration: 90s
+            retry:
+              maxAttempts: 15
+              delay: 500ms
+              backoffMaxDelay: 5s
+              backoffFactor: 1.5
+              jitter: 200ms
+            hedge:
+              delay: 2s
+              maxCount: 5
+
+      # Base Sepolia (chainId: 84532)
+      - architecture: evm
+        evm:
+          chainId: 84532
+          fallbackFinalityDepth: 100
+          integrity:
+            enforceHighestBlock: false
+            enforceGetLogsBlockRange: true
+        
+        failsafe:
+          - matchMethod: "*"
+            timeout:
+              duration: 60s
+            retry:
+              maxAttempts: 10
+              delay: 100ms
+              backoffMaxDelay: 2s
+              backoffFactor: 1.5
+              jitter: 50ms
+            hedge:
+              delay: 500ms
+              maxCount: 4
+          
+          - matchMethod: "eth_getLogs"
+            timeout:
+              duration: 90s
+            retry:
+              maxAttempts: 15
+              delay: 500ms
+              backoffMaxDelay: 5s
+              backoffFactor: 1.5
+              jitter: 200ms
+            hedge:
+              delay: 2s
+              maxCount: 5
+
+    # Upstreams configuration
+    upstreams:
+      # DRPC - automatically adds all supported chains including Base and Ethereum
+      - id: drpc-primary
+        endpoint: drpc://${DRPC_BASE_SEPOLIA_API_KEY}
+        
+        # Rate limit budget
+        # rateLimitBudget: drpc-budget
+        
+        # EVM-specific configuration
+        evm:
+          # State poller is CRITICAL for integrity checks
+          # It tracks latest/finalized blocks across all upstreams
+          statePollerInterval: 2s  # Poll every 2 seconds (more frequent for indexers)
+          statePollerDebounce: 500ms  # Min 500ms between polls (close to block time)
+          
+          # Auto-splitting for large eth_getLogs ranges
+          # DRPC typically supports up to 10000 block range
+          getLogsAutoSplittingRangeThreshold: 10000
+        
+        # JSON-RPC configuration
+        jsonRpc:
+          supportsBatch: true
+          batchMaxSize: 500  # Large batches for indexer efficiency
+          batchMaxWait: 10ms
+        
+        # Auto-detect and ignore unsupported methods
+        autoIgnoreUnsupportedMethods: true
+        
+        # Upstream-level failsafe (per-attempt limits)
+        failsafe:
+          - matchMethod: "*"
+            timeout:
+              duration: 30s  # Per-attempt timeout
+            retry:
+              maxAttempts: 1
+              delay: 100ms
+              backoffMaxDelay: 1s
+              backoffFactor: 1.2
+              jitter: 50ms
+            circuitBreaker:
+              failureThresholdCount: 180 # 90% failure rate
+              failureThresholdCapacity: 200
+              halfOpenAfter: 1m  # Try again after 1 minutes
+              successThresholdCount: 3
+              successThresholdCapacity: 5
+          
+          - matchMethod: "eth_getLogs"
+            timeout:
+              duration: 45s
+            retry:
+              maxAttempts: 2
+              delay: 100ms
+              backoffMaxDelay: 2s
+              backoffFactor: 1.5
+              jitter: 50ms
+
+      - id: drpc-fallback
+        endpoint: drpc://${DRPC_BASE_SEPOLIA_API_KEY}
+        group: fallback
+        evm:
+          statePollerInterval: 2s
+          statePollerDebounce: 500ms
+        jsonRpc:
+          supportsBatch: true
+          batchMaxSize: 500
+          batchMaxWait: 10ms
+        autoIgnoreUnsupportedMethods: true
+        failsafe:
+          - matchMethod: "*"
+            timeout: { duration: 30s }
+            retry: { maxAttempts: 1 }
+          - matchMethod: "eth_getLogs"
+            timeout: { duration: 45s }
+            retry:
+              maxAttempts: 2
+              delay: 500ms
+
+      - id: fallback-provider-base-sepolia
+        endpoint: https://lb.drpc.live/base-sepolia/${DRPC_BASE_SEPOLIA_API_KEY}
+        group: fallback  # Mark as fallback group
+        evm:
+          statePollerInterval: 15s
+          statePollerDebounce: 3s
+          getLogsAutoSplittingRangeThreshold: 5000
+          chainId: 84532
+        jsonRpc:
+          supportsBatch: true
+          batchMaxSize: 50
+          batchMaxWait: 100ms
+        failsafe:
+          - matchMethod: "*"
+            timeout:
+              duration: 20s
+            retry:
+              maxAttempts: 2
+              delay: 500ms
+            circuitBreaker:
+              failureThresholdCount: 180
+              failureThresholdCapacity: 200
+              halfOpenAfter: 1m
+              successThresholdCount: 3
+              successThresholdCapacity: 10
+
+      - id: fallback-provider-base-mainnet
+        endpoint: https://lb.drpc.live/base/${DRPC_BASE_MAINNET_API_KEY}
+        group: fallback  # Mark as fallback group
+        evm:
+          statePollerInterval: 15s
+          statePollerDebounce: 3s
+          getLogsAutoSplittingRangeThreshold: 5000
+          chainId: 8453
+        jsonRpc:
+          supportsBatch: true
+          batchMaxSize: 50
+          batchMaxWait: 100ms
+        failsafe:
+          - matchMethod: "*"
+            timeout:
+              duration: 20s
+            retry:
+              maxAttempts: 2
+              delay: 500ms
+            circuitBreaker:
+              failureThresholdCount: 180
+              failureThresholdCapacity: 200
+              halfOpenAfter: 1m
+              successThresholdCount: 3
+              successThresholdCapacity: 10
+
+rateLimiters:
+  budgets:
+    - id: safety-limit
+      rules:
+        - method: "*"
+          maxCount: 10000    # 10k RPS safety limit
+          period: 1s
+          waitTime: 100ms
+
+# # Rate limiter budgets
+# rateLimiters:
+#   budgets:
+#     # DRPC budget - adjust based on your plan limits
+#     - id: drpc-budget
+#       rules:
+#         # General methods limit
+#         - method: "*"
+#           maxCount: 500      # 500 requests per second (adjust to your plan)
+#           period: 1s
+#           waitTime: 500ms    # Wait up to 500ms if limit is reached
+        
+#         # Higher limit for getLogs since it's critical for indexers
+#         - method: "eth_getLogs"
+#           maxCount: 300      # Dedicated budget for getLogs
+#           period: 1s
+#           waitTime: 1s       # Wait longer for getLogs
+        
+#         # Limit batch requests
+#         - method: "eth_blockNumber|eth_getBlockByNumber"
+#           maxCount: 200
+#           period: 1s
+#           waitTime: 300ms

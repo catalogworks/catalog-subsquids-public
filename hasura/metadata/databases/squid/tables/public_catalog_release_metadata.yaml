@@ -1,0 +1,80 @@
+table:
+  name: catalog_release_metadata
+  schema: public
+array_relationships:
+  - name: cr_tokens
+    using:
+      foreign_key_constraint_on:
+        column: catalog_metadata_id
+        table:
+          name: cr_token
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - tags
+        - id
+        - mime_type
+        - track_number
+        - artwork
+        - attributes
+        - credits
+        - lyrics
+        - project
+        - visualizer
+        - bpm
+        - duration
+        - animation_url
+        - artist
+        - description
+        - external_url
+        - genre
+        - image
+        - isrc
+        - key
+        - license
+        - location_created
+        - lossless_audio
+        - name
+        - publisher
+        - record_label
+        - title
+        - version
+        - original_release_date
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - tags
+        - id
+        - mime_type
+        - track_number
+        - artwork
+        - attributes
+        - credits
+        - lyrics
+        - project
+        - visualizer
+        - bpm
+        - duration
+        - animation_url
+        - artist
+        - description
+        - external_url
+        - genre
+        - image
+        - isrc
+        - key
+        - license
+        - location_created
+        - lossless_audio
+        - name
+        - publisher
+        - record_label
+        - title
+        - version
+        - original_release_date
+      filter: {}
+      allow_aggregations: true

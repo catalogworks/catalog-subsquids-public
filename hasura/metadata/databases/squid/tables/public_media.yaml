@@ -1,0 +1,142 @@
+table:
+  name: media
+  schema: public
+object_relationships:
+  - name: catalogMetadata
+    using:
+      foreign_key_constraint_on: catalog_metadata_id
+array_relationships:
+  - name: content_uri_updated_events
+    using:
+      foreign_key_constraint_on:
+        column: media_id
+        table:
+          name: content_uri_updated_event
+          schema: public
+  - name: media_transfers
+    using:
+      foreign_key_constraint_on:
+        column: media_id
+        table:
+          name: media_transfer
+          schema: public
+  - name: metadata_uri_updated_events
+    using:
+      foreign_key_constraint_on:
+        column: media_id
+        table:
+          name: metadata_uri_updated_event
+          schema: public
+  - name: v1_asks
+    using:
+      foreign_key_constraint_on:
+        column: media_id
+        table:
+          name: v1_ask
+          schema: public
+  - name: v1_offers
+    using:
+      foreign_key_constraint_on:
+        column: media_id
+        table:
+          name: v1_offer
+          schema: public
+  - name: v2auctions
+    using:
+      manual_configuration:
+        column_mapping:
+          token_contract: token_contract
+          token_index: token_index
+        insertion_order: null
+        remote_table:
+          name: v2_auction
+          schema: public
+  - name: v3asks
+    using:
+      manual_configuration:
+        column_mapping:
+          token_contract: token_contract
+          token_index: token_index
+        insertion_order: null
+        remote_table:
+          name: v3_ask
+          schema: public
+  - name: v3auctions
+    using:
+      manual_configuration:
+        column_mapping:
+          token_contract: token_contract
+          token_index: token_index
+        insertion_order: null
+        remote_table:
+          name: v3_auction
+          schema: public
+  - name: v3offers
+    using:
+      manual_configuration:
+        column_mapping:
+          token_contract: token_contract
+          token_index: token_id
+        insertion_order: null
+        remote_table:
+          name: v3_offer
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - catalog_metadata_id
+        - id
+        - metadata
+        - burned_at_block_number
+        - created_at_block_number
+        - owner_slice
+        - prev_owner_slice
+        - royalty_bps
+        - token_index
+        - approved
+        - burned_at_tx_hash
+        - content_hash
+        - content_uri
+        - created_at_tx_hash
+        - creator
+        - metadata_hash
+        - metadata_uri
+        - owner
+        - prev_owner
+        - token_contract
+        - token_id
+        - transaction_hash
+        - burned_at_timestamp
+        - created_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - catalog_metadata_id
+        - id
+        - metadata
+        - burned_at_block_number
+        - created_at_block_number
+        - owner_slice
+        - prev_owner_slice
+        - royalty_bps
+        - token_index
+        - approved
+        - burned_at_tx_hash
+        - content_hash
+        - content_uri
+        - created_at_tx_hash
+        - creator
+        - metadata_hash
+        - metadata_uri
+        - owner
+        - prev_owner
+        - token_contract
+        - token_id
+        - transaction_hash
+        - burned_at_timestamp
+        - created_at_timestamp
+      filter: {}
+      allow_aggregations: true

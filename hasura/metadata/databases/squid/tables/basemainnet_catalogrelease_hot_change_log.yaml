@@ -1,0 +1,7 @@
+table:
+  name: hot_change_log
+  schema: basemainnet_catalogrelease
+object_relationships:
+  - name: hot_block
+    using:
+      foreign_key_constraint_on: block_height

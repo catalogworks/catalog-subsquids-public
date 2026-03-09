@@ -1,0 +1,105 @@
+table:
+  name: cosign_token
+  schema: public
+object_relationships:
+  - name: catalog_metadata
+    using:
+      foreign_key_constraint_on: catalog_metadata_id
+array_relationships:
+  - name: artist_or_admin_mints
+    using:
+      foreign_key_constraint_on:
+        column: cosign_token_id
+        table:
+          name: artist_or_admin_mint
+          schema: public
+  - name: cosign_token_payout_address_updateds
+    using:
+      foreign_key_constraint_on:
+        column: cosign_token_id
+        table:
+          name: cosign_token_payout_address_updated
+          schema: public
+  - name: cosign_token_referral_reward_percentage_updateds
+    using:
+      foreign_key_constraint_on:
+        column: cosign_token_id
+        table:
+          name: cosign_token_referral_reward_percentage_updated
+          schema: public
+  - name: cosign_token_setups
+    using:
+      foreign_key_constraint_on:
+        column: cosign_token_id
+        table:
+          name: cosign_token_setup
+          schema: public
+  - name: cosign_token_uri_updateds
+    using:
+      foreign_key_constraint_on:
+        column: cosign_token_id
+        table:
+          name: cosign_token_uri_updated
+          schema: public
+  - name: cosigns
+    using:
+      foreign_key_constraint_on:
+        column: cosign_token_id
+        table:
+          name: cosign_token_purchased
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - catalog_metadata_id
+        - id
+        - cosigners
+        - metadata
+        - chain_id
+        - created_at_block_number
+        - l1_token_index
+        - referral_reward_percentage
+        - token_index
+        - total_amount_in_sales
+        - total_minted
+        - total_purchased
+        - artist
+        - artist_payout_address
+        - content_hash
+        - cosign_contract_address
+        - created_at_tx_hash
+        - l1_token_address
+        - l1_token_id
+        - token_id
+        - token_uri
+        - created_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - catalog_metadata_id
+        - id
+        - cosigners
+        - metadata
+        - chain_id
+        - created_at_block_number
+        - l1_token_index
+        - referral_reward_percentage
+        - token_index
+        - total_amount_in_sales
+        - total_minted
+        - total_purchased
+        - artist
+        - artist_payout_address
+        - content_hash
+        - cosign_contract_address
+        - created_at_tx_hash
+        - l1_token_address
+        - l1_token_id
+        - token_id
+        - token_uri
+        - created_at_timestamp
+      filter: {}
+      allow_aggregations: true

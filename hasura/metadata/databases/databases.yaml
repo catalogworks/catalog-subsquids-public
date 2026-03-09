@@ -1,0 +1,10 @@
+- name: squid
+  kind: postgres
+  configuration:
+    connection_info:
+      database_url:
+        from_env: CATALOG_SQUID_PG_RAILWAY
+      isolation_level: read-committed
+      use_prepared_statements: false
+  tables: "!include squid/tables/tables.yaml"
+  functions: "!include squid/functions/functions.yaml"

@@ -1,0 +1,563 @@
+"BEGIN METADATA"
+type CatalogReleaseMetadata @entity {
+  id: ID! @index
+  version: String!
+  title: String!
+  artist: String!
+  description: String
+  duration: Float!
+  mimeType: AudioMimeType!
+  trackNumber: Int
+  project: Project
+  artwork: Artwork!
+  visualizer: Visualizer
+  genre: String
+  tags: [String!]
+  lyrics: Lyrics
+  bpm: Float
+  key: String
+  license: String
+  isrc: String
+  locationCreated: String
+  originalReleaseDate: DateTime
+  recordLabel: String
+  publisher: String
+  credits: [Credit!]
+  losslessAudio: String!
+  image: String!
+  name: String!
+  externalURL: String!
+  animationURL: String!
+  attributes: Attributes
+}
+
+enum AudioMimeType {
+  AUDIO_X_AIFF
+  AUDIO_AIFF
+  AUDIO_WAV
+  AUDIO_X_WAV
+  AUDIO_FLAC
+  AUDIO_X_FLAC
+}
+
+type Project {
+  title: String!
+  artwork: Artwork
+  description: String
+  type: String
+  originalReleaseDate: DateTime
+  recordLabel: String
+  publisher: String
+  upc: String
+}
+
+type Artwork {
+  uri: String!
+  mimeType: String!
+  nft: String
+}
+
+type Visualizer {
+  uri: String!
+  mimeType: String!
+  nft: String
+}
+
+type Lyrics {
+  text: String!
+  nft: String
+}
+
+type Credit {
+  name: String!
+  collaboratorType: String!
+}
+
+type Attributes {
+  artist: String!
+  project: String
+  bpm: Float
+  key: String
+  genre: String
+  recordLabel: String
+  license: String
+}
+
+"END METADATA"
+
+
+
+type CRFactory @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  ownerAddress: String! @index
+  implementationAddress: String! @index
+  usdcFixedPriceControllerAddress: String! @index
+  catalogReleaseImplementationAddress: String! @index
+  createdAtBlockNumber: BigInt! @index
+  createdAtTimestamp: DateTime! @index
+  createdAtTxHash: String! @index
+}
+
+"CR Contract Entities"
+type CRContract @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  contractURI: String
+  contractName: String @index
+  contractMetadata: JSON 
+  creator: String! @index
+  isReferralRewardEnabled: Boolean! @index
+  totalTokens: BigInt! @index
+  implementationAddress: String! @index
+  createdAtBlockNumber: BigInt! @index
+  createdAtTimestamp: DateTime! @index
+  createdAtTxHash: String! @index
+  deployerAddress: String! @index
+  attributedCreatorAddress: String @index
+  "CR Tokens associated with the contract"
+  crTokens: [CRToken] @derivedFrom(field: "releaseContract")
+  "CR Albums associated with the contract"
+  crAlbums: [CRAlbum] @derivedFrom(field: "releaseContract")
+  "combined sales value of all tokens and albums sold on the contract, received by the artist/artists"
+  totalValueReceivedByArtist: BigInt
+  "combined sales value of all tokens and albums sold on the contract, received by the platform/protocol"
+  totalValueReceivedByPlatform: BigInt
+  "combined sales value of all tokens and albums sold on the contract, received by all referrals"
+  totalValueReceivedByReferrals: BigInt
+  priceControllerContract: String! @index
+
+}
+
+"CR Token Entities"
+type CRToken @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  releaseContract: CRContract
+  tokenId: String! @index
+  tokenIndex: BigInt @index
+  "artist address"
+  creator: String! @index
+  artistPayoutAddress: String! @index
+  totalMinted: BigInt! @index
+  totalPurchased: BigInt! @index
+  totalAmountInSales: BigInt! @index
+  createdAtTxHash: String @index
+  createdAtTimestamp: DateTime @index
+  createdAtBlockNumber: BigInt @index
+  metadata: JSON
+  catalogMetadata: CatalogReleaseMetadata
+  tokenURI: String! @index
+  contentHash: String! @index
+  price: BigInt! @index
+  previousPrice: BigInt @index
+  priceControllerContract: String! @index
+  "total purchase value of this token (excluding album purchases) received by the artist"
+  totalValueReceivedByArtist: BigInt
+  "total purchase value of this token (excluding album purchases) received by the platform"
+  totalValueReceivedByPlatform: BigInt
+  "total purchase value of this token (excluding album purchases) received by referrals (aggregated)"
+  totalValueReceivedByReferrals: BigInt
+}
+
+"CR Album Entities"
+type CRAlbum @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  releaseContract: CRContract
+  albumId: String! @index
+  albumIndex: BigInt! @index
+  "artist address"
+  creator: String! @index
+  albumPayoutAddress: String! @index
+  totalPurchased: BigInt! @index
+  totalAmountInSales: BigInt! @index
+  createdAtTxHash: String @index
+  createdAtTimestamp: DateTime @index
+  createdAtBlockNumber: BigInt @index
+  albumPrice: BigInt! @index
+  priceControllerContract: String! @index
+  tokenIds: [Int!]!
+  tokens: [Int] 
+  "total purchase value of this album (excluding individual token purchases) received by the artist"
+  totalValueReceivedByArtist: BigInt
+  "total purchase value of this album (excluding individual token purchases) received by the platform"
+  totalValueReceivedByPlatform: BigInt
+  "total purchase value of this album (excluding individual token purchases) received by referrals (aggregated)"
+  totalValueReceivedByReferrals: BigInt
+}
+
+"CR155 Event Entities"
+type CRAlbumPurchased @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  albumId: String! @index
+  albumIndex: BigInt! @index
+  crAlbum: CRAlbum
+  buyer: String! @index
+  recipient: String! @index
+  referral0: String @index
+  referral1: String @index
+  purchasedAtTxHash: String @index
+  purchasedAtTimestamp: DateTime @index
+  purchasedAtBlockNumber: BigInt @index
+  amount: BigInt! @index
+  value: BigInt! @index
+  valueReceivedByPlatform: BigInt! @index
+  valueReceivedByArtist: BigInt! @index
+  valueReceivedByReferral0: BigInt
+  valueReceivedByReferral1: BigInt
+}
+
+type CRApprovalForAll @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  from: String! @index
+  operator: String! @index
+  approved: Boolean! @index
+  approvedAtTxHash: String @index
+  approvedAtTimestamp: DateTime @index
+  approvedAtBlockNumber: BigInt @index
+}
+
+type CRContractPermissionsUpdated @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  operator: String! @index
+  from: String! @index
+  permissionScopeValue: [String!] 
+  permissionScope: BigInt! @index
+  updatedAtTimestamp: DateTime @index
+  updatedAtBlockNumber: BigInt @index
+  updatedAtTxHash: String @index
+  authScope: [CRAuthScope!]! 
+}
+
+type CRCreatorAttribution @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  attributedCreatorAddress: String! @index
+  attributedAtTimestamp: DateTime @index
+  attributedAtBlockNumber: BigInt @index
+  attributedAtTxHash: String @index
+  structHash: String! @index
+  domainName: String! @index
+  version: String! @index
+  signature: String! @index
+}
+
+type CRInitialized @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  from: String! @index
+  initializedAtTxHash: String @index
+  initializedAtTimestamp: DateTime @index
+  initializedAtBlockNumber: BigInt @index
+  version: BigInt! @index
+}
+
+type CROwnershipTransferStarted @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  from: String! @index
+  transferStartedAtTxHash: String @index
+  transferStartedAtTimestamp: DateTime @index
+  transferStartedAtBlockNumber: BigInt @index
+  previousOwner: String! @index
+  newOwner: String! @index
+}
+
+type CROwnershipTransferred @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  from: String! @index
+  ownershipTransferredAtTxHash: String @index
+  ownershipTransferredAtTimestamp: DateTime @index
+  ownershipTransferredAtBlockNumber: BigInt @index
+  previousOwner: String! @index
+  newOwner: String! @index
+}
+
+type CRTokenCreated @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  tokenId: String! @index
+  tokenIndex: BigInt @index
+  "artist address"
+  creator: String! @index
+  artistPayoutAddress: String! @index
+  createdAtTxHash: String @index
+  createdAtTimestamp: DateTime @index
+  createdAtBlockNumber: BigInt @index
+  metadata: JSON
+  tokenURI: String! @index
+  contentHash: String! @index
+  from: String! @index
+  tokenPrice: BigInt! @index
+}
+
+type CRTokenMinted @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  tokenId: String! @index
+  tokenIndex: BigInt @index
+  mintedBy: String! @index
+  mintedAtTxHash: String @index
+  mintedAtTimestamp: DateTime @index
+  mintedAtBlockNumber: BigInt @index
+  amount: BigInt! @index
+  recipient: String! @index
+}
+
+type CRTokenPayoutAddressUpdated @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  tokenId: String! @index
+  tokenIndex: BigInt @index
+  payoutAddress: String! @index
+  payoutAddressUpdatedAtTxHash: String @index
+  payoutAddressUpdatedAtTimestamp: DateTime @index
+  payoutAddressUpdatedAtBlockNumber: BigInt @index
+  from: String! @index
+}
+
+type CRTokenPermissionsUpdated @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  tokenId: String! @index
+  tokenIndex: BigInt @index
+  operator: String! @index
+  from: String! @index
+  permissionScopeValue: [String!]
+  permissionScope: BigInt! @index
+  updatedAtTimestamp: DateTime @index
+  updatedAtBlockNumber: BigInt @index
+  updatedAtTxHash: String @index
+  authScope: [CRAuthScope!]! 
+}
+
+type CRTokenPurchased @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  tokenId: String! @index
+  tokenIndex: BigInt @index
+  from: String! @index
+  recipient: String! @index
+  value: BigInt! @index
+  amount: BigInt! @index
+  purchasedAtTxHash: String @index
+  purchasedAtTimestamp: DateTime @index
+  purchasedAtBlockNumber: BigInt @index
+  referral0: String @index
+  referral1: String @index
+  valueReceivedByPlatform: BigInt! @index
+  valueReceivedByArtist: BigInt! @index
+  valueReceivedByReferral0: BigInt
+  valueReceivedByReferral1: BigInt
+  crToken: CRToken
+}
+
+type CRTokenTransferBatch @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  from: String! @index
+  to: String! @index
+  tokenIds: [String!]! 
+  tokenIndices: [Int!]! 
+  transferBatchedAtTxHash: String @index
+  transferBatchedAtTimestamp: DateTime @index
+  transferBatchedAtBlockNumber: BigInt @index
+  amounts: [Int!]!   
+}
+
+type CRTokenTransferSingle @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  from: String! @index
+  to: String! @index
+  tokenId: String! @index
+  tokenIndex: BigInt @index
+  transferredAtTxHash: String @index
+  transferredAtTimestamp: DateTime @index
+  transferredAtBlockNumber: BigInt @index
+  amount: BigInt! @index
+}
+
+type CRTokenURIUpdated @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  tokenId: String! @index
+  tokenIndex: BigInt @index
+  tokenURI: String! @index
+  tokenURIUpdatedAtTxHash: String @index
+  tokenURIUpdatedAtTimestamp: DateTime @index
+  tokenURIUpdatedAtBlockNumber: BigInt @index
+  from: String! @index
+}
+
+type CRContractUpgraded @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  from: String! @index
+  upgradedAtTxHash: String @index
+  upgradedAtTimestamp: DateTime @index
+  upgradedAtBlockNumber: BigInt @index
+  newImplementationAddress: String! @index
+  previousImplementationAddress: String! @index
+}
+
+enum CRAuthScope {
+  AUTH_SCOPE_OWNER
+  AUTH_SCOPE_ARTIST
+  AUTH_SCOPE_MANAGER
+}
+
+"CRFactory Event Entities"
+
+type CRContractCreated @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  "artist address"
+  creator: String! @index
+  implementationAddress: String! @index
+  createdAtBlockNumber: BigInt @index
+  createdAtTimestamp: DateTime @index
+  createdAtTxHash: String @index
+  deployerAddress: String! @index
+  attributedCreatorAddress: String @index
+  factoryAddress: String! @index
+  createdAddress: String! @index
+}
+
+type CRFactoryInitialized @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  factoryAddress: String! @index
+  from: String! @index
+  initializedAtTxHash: String @index
+  initializedAtTimestamp: DateTime @index
+  initializedAtBlockNumber: BigInt @index
+  version: String! @index
+}
+
+type CRFactoryOwnershipTransferred @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  factoryAddress: String! @index
+  from: String! @index
+  ownershipTransferredAtTxHash: String @index
+  ownershipTransferredAtTimestamp: DateTime @index
+  ownershipTransferredAtBlockNumber: BigInt @index
+  previousOwner: String! @index
+  newOwner: String! @index
+}
+
+type CRFactoryUpgraded @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  factoryAddress: String! @index
+  from: String! @index
+  upgradedAtTxHash: String @index
+  upgradedAtTimestamp: DateTime @index
+  upgradedAtBlockNumber: BigInt @index
+  newImplementationAddress: String! @index
+  previousImplementationAddress: String! @index
+}
+
+"USDC Fixed Price Controller Event Entities"
+
+type USDCFixedPriceControllerAlbumMintConfigUpdated @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  releaseContractAddress: String! @index
+  releaseContract: CRContract
+  albumId: String! @index
+  albumIndex: BigInt @index
+  albumPrice: BigInt! @index
+  albumPayoutAddress: String! @index
+  albumTokenIndices: [Int!]
+  albumTokenIds: [String!]
+  # albumTokens: [CRToken] @derivedFrom(field: "CRContract")
+  updatedAtBlockNumber: BigInt @index
+  updatedAtTimestamp: DateTime @index
+  updatedAtTxHash: String @index
+  from: String! @index
+}
+
+type USDCFixedPriceControllerMintConfigUpdated @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  releaseContractAddress: String! @index
+  releaseContract: CRContract
+  tokenId: String!
+  tokenIndex: BigInt @index
+  tokenPrice: BigInt! @index
+  tokenPayoutAddress: String! @index
+  token: CRToken
+  updatedAtBlockNumber: BigInt @index
+  updatedAtTimestamp: DateTime @index
+  updatedAtTxHash: String @index
+  from: String! @index
+}
+
+type USDCFixedPriceControllerProtocolFeeBPSUpdated @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  protocolFeeBPS: BigInt! @index
+  previousProtocolFeeBPS: BigInt @index
+  updatedAtBlockNumber: BigInt @index
+  updatedAtTimestamp: DateTime @index
+  updatedAtTxHash: String @index
+  from: String! @index
+}
+
+type USDCFixedPriceControllerReferralRewardBPSUpdated @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  referralRewardBPS: BigInt! @index
+  previousReferralRewardBPS: BigInt @index
+  updatedAtBlockNumber: BigInt @index
+  updatedAtTimestamp: DateTime @index
+  updatedAtTxHash: String @index
+  from: String! @index
+}
+
+type USDCFixedPriceControllerReferralRewardToggled @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  contractAddress: String! @index
+  releaseContractAddress: String! @index
+  releaseContract: CRContract
+  isReferralRewardEnabled: Boolean! @index
+  updatedAtBlockNumber: BigInt @index
+  updatedAtTimestamp: DateTime @index
+  updatedAtTxHash: String @index
+  from: String! @index
+
+}
+

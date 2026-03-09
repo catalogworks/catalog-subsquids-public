@@ -1,0 +1,25 @@
+table:
+  name: media_owner
+  schema: public
+array_relationships:
+  - name: media
+    using:
+      foreign_key_constraint_on:
+        column: owner_id
+        table:
+          name: media
+          schema: public
+  - name: mediaTransfersByFromId
+    using:
+      foreign_key_constraint_on:
+        column: from_id
+        table:
+          name: media_transfer
+          schema: public
+  - name: media_transfers
+    using:
+      foreign_key_constraint_on:
+        column: to_id
+        table:
+          name: media_transfer
+          schema: public

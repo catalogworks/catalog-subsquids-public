@@ -1,0 +1,7 @@
+table:
+  name: ask_created_event
+  schema: public
+object_relationships:
+  - name: ask
+    using:
+      foreign_key_constraint_on: ask_id

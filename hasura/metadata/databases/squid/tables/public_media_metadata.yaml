@@ -1,0 +1,44 @@
+table:
+  name: media_metadata
+  schema: public
+array_relationships:
+  - name: media
+    using:
+      foreign_key_constraint_on:
+        column: catalog_metadata_id
+        table:
+          name: media
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - version
+        - title
+        - artist
+        - notes
+        - duration
+        - mime_type
+        - track_number
+        - artwork_uri
+        - artwork_mime_type
+        - signature_origin_id
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - signature_origin_id
+        - track_number
+        - duration
+        - artist
+        - artwork_mime_type
+        - artwork_uri
+        - mime_type
+        - notes
+        - title
+        - version
+      filter: {}
+      allow_aggregations: true

@@ -1,0 +1,134 @@
+table:
+  name: v2_auction
+  schema: public
+object_relationships:
+  - name: token
+    using:
+      manual_configuration:
+        column_mapping:
+          token_contract: token_contract
+          token_index: token_index
+        insertion_order: null
+        remote_table:
+          name: token
+          schema: public
+  - name: v2_bid
+    using:
+      foreign_key_constraint_on: current_bid_id
+array_relationships:
+  - name: v2_auction_bid_events
+    using:
+      manual_configuration:
+        column_mapping:
+          auction_id: auction_id
+        insertion_order: null
+        remote_table:
+          name: v2_auction_bid_event
+          schema: public
+  - name: v2_auction_canceled_events
+    using:
+      manual_configuration:
+        column_mapping:
+          auction_id: auction_id
+        insertion_order: null
+        remote_table:
+          name: v2_auction_canceled_event
+          schema: public
+  - name: v2_auction_ended_events
+    using:
+      manual_configuration:
+        column_mapping:
+          auction_id: auction_id
+        insertion_order: null
+        remote_table:
+          name: v2_auction_ended_event
+          schema: public
+  - name: v2_auction_reserve_price_updated_events
+    using:
+      manual_configuration:
+        column_mapping:
+          auction_id: auction_id
+        insertion_order: null
+        remote_table:
+          name: v2_auction_reserve_price_updated_event
+          schema: public
+  - name: v2_bids
+    using:
+      foreign_key_constraint_on:
+        column: auction_id
+        table:
+          name: v2_bid
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - approved
+        - current_bid_id
+        - id
+        - status
+        - approved_at_block_number
+        - auction_id
+        - canceled_at_block_number
+        - created_at_block_number
+        - curator_fee_percentage
+        - current_bid_amount
+        - duration
+        - finalized_at_block_number
+        - reserve_price
+        - token_id
+        - token_index
+        - approved_at_tx_hash
+        - canceled_at_tx_hash
+        - created_at_tx_hash
+        - curator
+        - currency_address
+        - current_bidder
+        - finalized_at_tx_hash
+        - seller
+        - token_contract
+        - winner
+        - approved_at_timestamp
+        - canceled_at_timestamp
+        - created_at_timestamp
+        - expected_end_timestamp
+        - finalized_at_timestamp
+        - first_bid_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - approved
+        - current_bid_id
+        - id
+        - status
+        - approved_at_block_number
+        - auction_id
+        - canceled_at_block_number
+        - created_at_block_number
+        - curator_fee_percentage
+        - current_bid_amount
+        - duration
+        - finalized_at_block_number
+        - reserve_price
+        - token_id
+        - token_index
+        - approved_at_tx_hash
+        - canceled_at_tx_hash
+        - created_at_tx_hash
+        - curator
+        - currency_address
+        - current_bidder
+        - finalized_at_tx_hash
+        - seller
+        - token_contract
+        - winner
+        - approved_at_timestamp
+        - canceled_at_timestamp
+        - created_at_timestamp
+        - expected_end_timestamp
+        - finalized_at_timestamp
+        - first_bid_timestamp
+      filter: {}
+      allow_aggregations: true

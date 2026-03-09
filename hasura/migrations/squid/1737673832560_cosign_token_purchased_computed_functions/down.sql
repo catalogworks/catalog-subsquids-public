@@ -1,0 +1,2 @@
+DROP FUNCTION IF EXISTS cosign_token_purchased_l1_token_address(cosign_token_purchased_row cosign_token_purchased);
+DROP FUNCTION IF EXISTS cosign_token_purchased_l1_token_id(cosign_token_purchased_row cosign_token_purchased);

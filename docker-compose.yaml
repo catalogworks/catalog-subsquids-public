@@ -1,0 +1,204 @@
+version: "3.5"
+
+services:
+  squid-postgres0:
+    build:
+      context: ./hasura/Docker
+      dockerfile: db.Dockerfile
+    image: timescale/timescaledb-ha:pg14-latest
+    environment:
+      POSTGRES_DB: squid
+      POSTGRES_PASSWORD: postgres
+    networks:
+      - hasura-network
+    ports:
+      - "${DB_PORT}:5432"
+      # command: ["postgres", "-c", "log_statement=all"]
+    shm_size: 4gb
+    restart: always
+
+  catalog-squid:
+    build:
+      context: ./catalog-squid/
+      target: processor
+    hostname: SqdProcGoovBot1
+    depends_on:
+      - squid-postgres0
+      - graphql-engine
+    command: sh -c "npm run db:migrate && npm run squid-etl:start"
+    restart: always
+    networks:
+      - hasura-network
+
+    environment:
+      DB_NAME: squid
+      DB_PASS: postgres
+      DB_PORT: 5432
+      PROCESSOR_PROMETHEUS_PORT: 3000
+      GQL_PORT: 4350
+      DB_HOST: squid-postgres0
+      # LOCAL_CHAIN: http://host.docker.internal:8545
+      # LOCAL_ARCHIVE: http://host.docker.internal:6969
+
+
+  zorav1-squid:
+    build:
+      context: ./zorav1-squid/
+      target: processor
+    hostname: SqdProcGoovBot2
+    depends_on:
+      - squid-postgres0
+      - graphql-engine
+
+    command: sh -c "npm run db:migrate && npm run squid-etl:start "
+    restart: always
+    networks:
+      - hasura-network
+    environment:
+      DB_NAME: squid
+      DB_PASS: postgres
+      DB_PORT: 5432
+      PROCESSOR_PROMETHEUS_PORT: 3000
+      GQL_PORT: 4350
+      DB_HOST: squid-postgres0
+      # LOCAL_CHAIN: http://host.docker.internal:8545
+      # LOCAL_ARCHIVE: http://host.docker.internal:6969
+
+  zorav2-squid:
+    build:
+      context: ./zorav2-squid/
+      target: processor
+    hostname: SqdProcGoovBot3
+    depends_on:
+      - squid-postgres0
+      - graphql-engine
+
+    command: sh -c "npm run db:migrate && npm run squid-etl:start"
+    restart: always
+    networks:
+      - hasura-network
+    environment:
+      DB_NAME: squid
+      DB_PASS: postgres
+      DB_PORT: 5432
+      PROCESSOR_PROMETHEUS_PORT: 3000
+      GQL_PORT: 4350
+      DB_HOST: squid-postgres0
+      # LOCAL_CHAIN: http://host.docker.internal:8545
+      # LOCAL_ARCHIVE: http://host.docker.internal:6969
+
+  zorav3-squid:
+    build:
+      context: ./zorav3-squid/
+      target: processor
+    hostname: SqdProcGoovBot4
+    depends_on:
+      - squid-postgres0
+      - graphql-engine
+    command: sh -c "npm run db:migrate && npm run squid-etl:start"
+    restart: always
+    networks:
+      - hasura-network
+    environment:
+      DB_NAME: squid
+      DB_PASS: postgres
+      DB_PORT: 5432
+      PROCESSOR_PROMETHEUS_PORT: 3000
+      GQL_PORT: 4350
+      DB_HOST: squid-postgres0
+      # LOCAL_CHAIN: http://host.docker.internal:8545
+      # LOCAL_ARCHIVE: http://host.docker.internal:6969
+
+  tokens-squid:
+    build:
+      context: ./tokens-squid
+      target: processor
+    hostname: SqdProcGoovBot5
+    depends_on:
+      - squid-postgres0
+      - graphql-engine
+    command: sh -c "npm run db:migrate && npm run squid-etl:start"
+    restart: always
+    networks:
+      - hasura-network
+    environment:
+      DB_NAME: squid
+      DB_PASS: postgres
+      DB_PORT: 5432
+      PROCESSOR_PROMETHEUS_PORT: 3000
+      GQL_PORT: 4350
+      DB_HOST: squid-postgres0
+      # LOCAL_CHAIN: http://host.docker.internal:8545
+
+  zorav3auctions-squid:
+    build:
+      context: ./zorav3auctions-squid/
+      target: processor
+    hostname: SqdProcGoovBot6
+    depends_on:
+      - squid-postgres0
+      - graphql-engine
+    command: sh -c "npm run db:migrate && npm run squid-etl:start"
+    restart: always
+    networks:
+      - hasura-network
+    environment:
+      DB_NAME: squid
+      DB_PASS: postgres
+      DB_PORT: 5432
+      PROCESSOR_PROMETHEUS_PORT: 3000
+      GQL_PORT: 4350
+      DB_HOST: squid-postgres0
+      # LOCAL_CHAIN: http://host.docker.internal:8545
+      # LOCAL_ARCHIVE: http://host.docker.internal:6969
+
+
+
+  postgres-hasura-internal:
+    image: postgres:13
+    restart: always
+    ports:
+      - "5469:5469"
+    build:
+      context: ./hasura/Docker
+      dockerfile: metadatadb.Dockerfile
+    networks:
+      - hasura-network
+    environment:
+      POSTGRES_USER: internaluser
+      POSTGRES_PASSWORD: internalpassword
+      POSTGRES_DB: internaldb
+    volumes:
+      - internal_db_data:/var/lib/postgresql/data
+
+  graphql-engine:
+    container_name: squidward_hasura
+    image: hasura/graphql-engine:v2.23.0
+    ports:
+      - "6942:6942"
+    depends_on:
+      - squid-postgres0
+      - postgres-hasura-internal
+    restart: always
+    networks:
+      - hasura-network
+    environment:
+      HASURA_GRAPHQL_METADATA_DATABASE_URL: postgres://internaluser:internalpassword@postgres-hasura-internal:5469/internaldb
+      HASURA_GRAPHQL_DATABASE_URL: postgres://postgres:postgres@squid-postgres0:5432/squid
+      HASURA_GRAPHQL_ENABLE_CONSOLE: "true"
+      HASURA_GRAPHQL_DEV_MODE: "true"
+      HASURA_GRAPHQL_SERVER_PORT: 6942
+      HASURA_GRAPHQL_ENABLED_LOG_TYPES: startup, http-log, webhook-log, websocket-log, query-log
+      HASURA_GRAPHQL_ADMIN_SECRET: test
+      HASURA_GRAPHQL_UNAUTHORIZED_ROLE: anonymous
+      CATALOG_SQUID_PG_RAILWAY: postgres://postgres:postgres@squid-postgres0:5432/squid
+      CATALOG_APP_URL: "${CATALOG_APP_URL}"
+      CATALOG_NOTIFICATIONS_URL: "${CATALOG_NOTIFICATIONS_URL}"
+      CATALOG_NOTIFICATIONS_BEARER_HEADER_VALUE: "Bearer ${CATALOG_NOTIFICATIONS_BEARER_TOKEN}"
+
+networks:
+  hasura-network:
+    name: hasura_network
+volumes:
+  squid_data:
+  internal_db_data:

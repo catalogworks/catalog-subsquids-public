@@ -1,0 +1,47 @@
+table:
+  name: cr_creator_attribution
+  schema: public
+object_relationships:
+  - name: cr_contract
+    using:
+      manual_configuration:
+        column_mapping:
+          chain_id: chain_id
+          contract_address: contract_address
+        insertion_order: null
+        remote_table:
+          name: cr_contract
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - attributed_at_block_number
+        - chain_id
+        - attributed_at_tx_hash
+        - attributed_creator_address
+        - contract_address
+        - domain_name
+        - signature
+        - struct_hash
+        - version
+        - attributed_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - attributed_at_block_number
+        - chain_id
+        - attributed_at_tx_hash
+        - attributed_creator_address
+        - contract_address
+        - domain_name
+        - signature
+        - struct_hash
+        - version
+        - attributed_at_timestamp
+      filter: {}
+      allow_aggregations: true

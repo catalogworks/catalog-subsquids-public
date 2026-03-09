@@ -1,0 +1,11 @@
+{
+    "name": "squiddb-tool",
+    "private": true,
+    "version": "0.0.1",
+    "description": "squiddb-tool",
+    "dependencies": {
+        "@types/node": "^20.1.4",
+        "typeorm": "0.3.14"
+    }
+
+}

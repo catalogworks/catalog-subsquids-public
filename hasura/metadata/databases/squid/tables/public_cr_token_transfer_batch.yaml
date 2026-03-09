@@ -1,0 +1,36 @@
+table:
+  name: cr_token_transfer_batch
+  schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - amounts
+        - token_ids
+        - token_indices
+        - id
+        - chain_id
+        - transfer_batched_at_block_number
+        - contract_address
+        - from
+        - to
+        - transfer_batched_at_tx_hash
+        - transfer_batched_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - amounts
+        - token_ids
+        - token_indices
+        - id
+        - chain_id
+        - transfer_batched_at_block_number
+        - contract_address
+        - from
+        - to
+        - transfer_batched_at_tx_hash
+        - transfer_batched_at_timestamp
+      filter: {}
+      allow_aggregations: true

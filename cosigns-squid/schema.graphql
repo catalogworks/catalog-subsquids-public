@@ -1,0 +1,206 @@
+type CatalogMetadata @entity {
+  id: ID! @index
+  "Metadata schema version (e.g catalog-20220222)"
+  version: String
+  "Metadata field for title"
+  title: String @index
+  "Metadata field for artis"
+  artist: String @index
+  "Metadata field for description"
+  description: String
+  "Metadata field for duration"
+  duration: BigDecimal @index
+  "Metadata field for MIME type"
+  mimeType: String
+  "Metadata field for lossless audio"
+  losslessAudio: String
+  "Metadata field for image"
+  image: String
+  "Metadata field for name"
+  name: String @index
+  "Metadata field for external_url"
+  externalURL: String @index
+  "Metadat field for animation_url"
+  animationURL: String
+}
+
+type Cosigner  {
+  address: String!
+  amount: BigInt!
+}
+
+type CosignToken @entity {
+  id: ID! @index
+  chainId: BigInt! @index
+  cosignContractAddress: String! @index
+  tokenId: String! @index
+  tokenIndex: BigInt @index
+  l1TokenId: String @index
+  l1TokenIndex: BigInt @index
+  l1TokenAddress: String @index
+  artist: String! @index
+  artistPayoutAddress: String! @index
+  totalMinted: BigInt! @index
+  totalPurchased: BigInt! @index
+  totalAmountInSales: BigInt! @index
+  createdAtTxHash: String @index
+  createdAtTimestamp: DateTime @index
+  createdAtBlockNumber: BigInt @index
+  metadata: JSON
+  tokenURI: String! @index
+  contentHash: String! @index
+  referralRewardPercentage: BigInt! @index
+  cosigners: [Cosigner] 
+  artistOrAdminMint: [ArtistOrAdminMint!]! @derivedFrom(field: "cosignToken")
+  catalogMetadata: CatalogMetadata @index
+  cosigns: [CosignTokenPurchased!]! @derivedFrom(field: "cosignToken") 
+}
+
+type ArtistOrAdminMint @entity {
+  id: ID!
+  chainId: BigInt! @index
+  cosignContractAddress: String! @index
+  cosignToken: CosignToken!
+  cosignTokenId: String! 
+  cosignTokenIndex: BigInt 
+  mintedBy: String! @index
+  mintedAtTxHash: String @index
+  mintedAtTimestamp: DateTime @index
+  mintedAtBlockNumber: BigInt @index
+  mintedAmount: BigInt!
+  recipient: String! @index
+}
+
+type CosignTokenPurchased @entity {
+  id: ID!
+  chainId: BigInt! @index
+  cosignContractAddress: String! @index
+  cosignToken: CosignToken! 
+  cosignTokenId: String!
+  cosignTokenIndex: BigInt @index
+  from: String! @index
+  value: BigInt! @index
+  amount: BigInt! @index
+  buyer: String! @index
+  recipient: String @index
+  purchasedAtTxHash: String @index
+  purchasedAtTimestamp: DateTime @index
+  purchasedAtBlockNumber: BigInt @index
+  referral0: String @index
+  referral1: String @index
+  referralRewardPercentage: BigInt! @index
+  valueReceivedByArtist: BigInt! @index
+  valueReceivedByReferral0: BigInt! @index
+  valueReceivedByReferral1: BigInt! @index
+  valueReceivedByPlatform: BigInt! @index
+}
+
+type CosignTokenSetup @entity {
+  id: ID!
+  chainId: BigInt! @index
+  cosignContractAddress: String! @index
+  cosignToken: CosignToken!
+  cosignTokenId: String! 
+  cosignTokenIndex: BigInt 
+  from: String! @index
+  setupAtTxHash: String @index
+  setupAtTimestamp: DateTime @index
+  setupAtBlockNumber: BigInt @index
+  referralRewardPercentage: BigInt!
+}
+
+type CosignTokenPayoutAddressUpdated @entity {
+  id: ID!
+  chainId: BigInt! @index
+  cosignContractAddress: String! @index
+  cosignToken: CosignToken!
+  cosignTokenId: String! 
+  cosignTokenIndex: BigInt 
+  from: String! @index
+  previousPayoutAddress: String! @index
+  newPayoutAddress: String! @index
+  payoutAddressUpdatedAtTxHash: String @index
+  payoutAddressUpdatedAtTimestamp: DateTime @index
+  payoutAddressUpdatedAtBlockNumber: BigInt @index
+}
+
+type CosignTokenReferralRewardPercentageUpdated @entity {
+  id: ID!
+  chainId: BigInt! @index
+  cosignContractAddress: String! @index
+  cosignToken: CosignToken!
+  cosignTokenId: String! 
+  cosignTokenIndex: BigInt 
+  from: String! @index
+  previousReferralRewardPercentage: BigInt! @index
+  newReferralRewardPercentage: BigInt! @index
+  referralRewardPercentageUpdatedAtTxHash: String @index
+  referralRewardPercentageUpdatedAtTimestamp: DateTime @index
+  referralRewardPercentageUpdatedAtBlockNumber: BigInt @index
+}
+
+type CosignFeePercentagesUpdated @entity {
+  id: ID!
+  chainId: BigInt! @index
+  cosignContractAddress: String! @index
+  from: String! @index
+  previousPlatformFeePercentage: BigInt! @index
+  newPlatformFeePercentage: BigInt! @index
+  previousArtistFeePercentage: BigInt! @index
+  newArtistFeePercentage: BigInt! @index
+  cosignFeePercentagesUpdatedAtTxHash: String @index
+  cosignFeePercentagesUpdatedAtTimestamp: DateTime @index
+  cosignFeePercentagesUpdatedAtBlockNumber: BigInt @index
+}
+
+type CosignTokenPriceUpdated @entity {
+  id: ID!
+  chainId: BigInt! @index
+  cosignContractAddress: String! @index
+  from: String! @index
+  previousPrice: BigInt! @index
+  newPrice: BigInt! @index
+  cosignTokenPriceUpdatedAtTxHash: String @index
+  cosignTokenPriceUpdatedAtTimestamp: DateTime @index
+  cosignTokenPriceUpdatedAtBlockNumber: BigInt @index
+}
+
+type CosignPlatformFeeRecipientUpdated @entity {
+  id: ID!
+  chainId: BigInt! @index
+  cosignContractAddress: String! @index
+  from: String! @index
+  previousPlatformFeeRecipient: String! @index
+  newPlatformFeeRecipient: String! @index
+  cosignPlatformFeeRecipientUpdatedAtTxHash: String @index
+  cosignPlatformFeeRecipientUpdatedAtTimestamp: DateTime @index
+  cosignPlatformFeeRecipientUpdatedAtBlockNumber: BigInt @index
+}
+
+type CosignAdminPermissionUpdated @entity {
+  id: ID!
+  chainId: BigInt! @index
+  cosignContractAddress: String! @index
+  from: String! @index
+  permittingAddress: String! @index
+  previousAdminPermission: BigInt! @index
+  newAdminPermission: BigInt! @index
+  cosignAdminPermissionUpdatedAtTxHash: String @index
+  cosignAdminPermissionUpdatedAtTimestamp: DateTime @index
+  cosignAdminPermissionUpdatedAtBlockNumber: BigInt @index
+}
+
+type CosignTokenURIUpdated @entity {
+  id: ID!
+  chainId: BigInt! @index
+  cosignContractAddress: String! @index
+  cosignToken: CosignToken!
+  cosignTokenId: String! 
+  cosignTokenIndex: BigInt 
+  from: String! @index
+  previousTokenURI: String! @index
+  newTokenURI: String! @index
+  cosignTokenURIUpdatedAtTxHash: String @index
+  cosignTokenURIUpdatedAtTimestamp: DateTime @index
+  cosignTokenURIUpdatedAtBlockNumber: BigInt @index
+}

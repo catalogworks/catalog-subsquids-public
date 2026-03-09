@@ -1,0 +1,41 @@
+table:
+  name: cr_initialized
+  schema: public
+object_relationships:
+  - name: cr_contract
+    using:
+      manual_configuration:
+        column_mapping:
+          chain_id: chain_id
+          contract_address: contract_address
+        insertion_order: null
+        remote_table:
+          name: cr_contract
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - chain_id
+        - initialized_at_block_number
+        - version
+        - contract_address
+        - from
+        - initialized_at_tx_hash
+        - initialized_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - chain_id
+        - initialized_at_block_number
+        - version
+        - contract_address
+        - from
+        - initialized_at_tx_hash
+        - initialized_at_timestamp
+      filter: {}
+      allow_aggregations: true

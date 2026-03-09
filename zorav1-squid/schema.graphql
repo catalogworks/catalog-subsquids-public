@@ -1,0 +1,314 @@
+type MediaMetadata @entity {
+  id: ID!
+  "Metadata schema version"
+  version: String
+  "The title of the record"
+  title: String @index
+  "The artist of the record"
+  artist: String @index
+  "The description/notes of the record"
+  notes: String
+  "The duration of the record"
+  duration: BigDecimal
+  "The MIME type of the audio file"
+  mimeType: String @index
+  "Place which the track appears in its project"
+  trackNumber: Int @index
+  "track artwork URI"
+  artworkURI: String
+  "track artwork MIME type"
+  artworkMimeType: String
+  "signature origin"
+  signatureOrigin: SignatureOrigin
+}
+
+type SignatureOrigin @entity {
+  id: ID!
+  "algorithm used to sign the metadata"
+  algorithm: String!
+  "encoding of the signature"
+  encoding: String!
+  "public key used to sign the metadata"
+  publicKey: String!
+  "signature of the metadata"
+  signature: String!
+}
+
+type Media @entity {
+  "The entity ID for the Media"
+  id: ID!
+
+  "Explicit tokenId on the Zora Media Contract"
+  tokenId: String @index
+
+  "BigInt version of the tokenId, used for indexing"
+  tokenIndex: BigInt @index
+
+  "Explicity tokenContract on the Zora Media token"
+  tokenContract: String @index
+
+  "The transaction hash the media was created at"
+  transactionHash: String @index
+
+  "The current owner of the Media"
+  owner: String @index
+
+  "The creator of the Media"
+  creator: String @index
+
+  "The previous owner of the Zora Media's Market"
+  prevOwner: String @index
+
+  "The approved user of the Media"
+  approved: String @index
+
+  "The sha256 hash of the media's content"
+  contentHash: String @index
+
+  "The sha256 hash of the media's metadata"
+  metadataHash: String @index
+
+  "The uri of the content"
+  contentURI: String
+
+  "The uri of the metadata"
+  metadataURI: String
+
+  "The bid slice for the current owner of the Media (aka ownerBidShare)"
+  ownerSlice: BigInt @index
+
+  "The bid slice for the creator of the Media (aka creatorBidShare)"
+  royaltyBPS: BigInt @index
+
+  "The bid slice for the previous owner of the Media's market (aka prevOwnerBidShare)"
+  prevOwnerSlice: BigInt @index
+
+  "The timestamp of the block the Media was minted in"
+  createdAtTimestamp: DateTime @index
+
+  "The number of the block the Media was minted in"
+  createdAtBlockNumber: BigInt @index
+
+  "The transaction hash the Media was created in"
+  createdAtTxHash: String @index
+
+  "The timestamp of the block the Media was burned in"
+  burnedAtTimestamp: DateTime @index
+
+  "The number of the block the Media was burned in"
+  burnedAtBlockNumber: BigInt @index
+
+  "The transaction hash the Media was burned in"
+  burnedAtTxHash: String @index
+
+  "The current V1 Ask of the Media"
+  currentV1Asks: [V1Ask!] @derivedFrom(field: "media")
+
+  "The current V1 offers on the Media (aka currentBids)"
+  currentV1Offers: [V1Offer!] @derivedFrom(field: "media")
+
+  "The transfers of the Media"
+  transfers: [MediaTransfer!] @derivedFrom(field: "media")
+
+  "The Media's Catalog Metadata"
+  catalogMetadata: MediaMetadata @index
+  metadata: JSON
+}
+
+type V1Ask @entity {
+  "<tokenId>-<ownerAddress>"
+  id: ID!
+
+  "The Media associated with the Ask"
+  media: Media
+
+  "Transaction hash the ask was created at"
+  createdAtTxHash: String! @index
+
+  "The currency token address of the Ask"
+  currencyAddress: String
+
+  "The amount of Currency of the Ask"
+  amount: BigInt @index
+
+  "The owner of the Ask"
+  seller: String @index
+
+  "The timestamp of the block the Ask was created in"
+  createdAtTimestamp: DateTime! @index
+
+  "The number of the block the Ask created in"
+  createdAtBlockNumber: BigInt! @index
+
+  "The status of the Ask"
+  status: V1StatusType @index
+
+  "the buyer address of the Ask"
+  buyer: String @index
+
+  "The block number the ask was finalized in"
+  finalizedAtBlockNumber: BigInt @index
+
+  "The transaction hash the ask was finalized in"
+  finalizedAtTxHash: String @index
+
+  "The timestamp the ask was finalized at"
+  finalizedAtTimestamp: DateTime @index
+
+  "The block number the ask was removed in"
+  canceledAtBlockNumber: BigInt @index
+
+  "The transaction hash the ask was removed in"
+  canceledAtTxHash: String @index
+
+  "The timestamp the ask was removed at"
+  canceledAtTimestamp: DateTime @index
+
+  "Token contract address of the Ask"
+  tokenContract: String @index
+
+  "Token ID of the Ask"
+  tokenId: String @index
+
+  "token index of the Ask"
+  tokenIndex: BigInt @index
+}
+
+type V1Offer @entity {
+  "<token-id>-<bidderAddress>"
+  id: ID!
+
+  "Transaction hash the bid was created at"
+  createdAtTxHash: String! @index
+
+  "The Media associated with the Bid"
+  media: Media
+
+  "The currency address of the Bid"
+  currencyAddress: String @index
+
+  "The amount of Currency of the Bid"
+  amount: BigInt @index
+
+  "The slice of the Bid (aka sellOnShare)"
+  slice: BigInt @index
+
+  "The bidder of the Bid (aka bidder)"
+  offerer: String @index
+
+  "The recipient of Media if the Bid is accepted"
+  recipient: String @index
+
+  "The timestamp of the block the Bid was created in"
+  createdAtTimestamp: DateTime! @index
+
+  "The number of the block the Bid was created in"
+  createdAtBlockNumber: BigInt! @index
+
+  "The block number the offer was finalized in"
+  finalizedAtBlockNumber: BigInt @index
+
+  "The transaction hash the offer was finalized in"
+  finalizedAtTxHash: String @index
+
+  "The timestamp the offer was finalized at"
+  finalizedAtTimestamp: DateTime @index
+
+  "The block number the offer was removed in"
+  canceledAtBlockNumber: BigInt @index
+
+  "The transaction hash the offer was removed in"
+  canceledAtTxHash: String @index
+
+  "The timestamp the offer was removed at"
+  canceledAtTimestamp: DateTime @index
+
+  "The status of the Bid"
+  status: V1StatusType @index
+
+  "Token contract address of the Offer"
+  tokenContract: String @index
+
+  tokenId: String @index
+
+  tokenIndex: BigInt @index
+
+  "The owner of the Media at the time the offer was created"
+  seller: String @index
+}
+
+"The Types for MarketEvents (Asks, Bids)"
+enum V1StatusType {
+  CREATED
+  FINALIZED
+  REMOVED
+  CANCELED
+}
+
+type MediaTransfer @entity {
+  id: ID!
+  transactionHash: String! @index
+  media: Media!
+  from: String
+  to: String
+  createdAtTimestamp: DateTime! @index
+  createdAtBlockNumber: Int! @index
+}
+
+type MetadataURIUpdatedEvent @entity {
+  "<tokenId>-<transactionHash>-<logIndex>"
+  id: ID!
+
+  "The transaction has the uri update happened at"
+  transactionHash: String! @index
+
+  "The previous uri"
+  from: String
+
+  "The new uri"
+  to: String
+
+  "The Media associated with the URIUpdate"
+  media: Media
+
+  "The owner of the Media"
+  owner: String
+
+  "The updater of the Media's URI"
+  updater: String
+
+  "The timestamp of the block the URIUpdate was created in"
+  createdAtTimestamp: DateTime! @index
+
+  "The number of the block the URIUpdate was created in"
+  createdAtBlockNumber: BigInt! @index
+}
+
+type ContentURIUpdatedEvent @entity {
+  "<tokenId>-<transactionHash>-<logIndex>"
+  id: ID!
+
+  "The transaction has the uri update happened at"
+  transactionHash: String! @index
+
+  "The previous uri"
+  from: String
+
+  "The new uri"
+  to: String
+
+  "The Media associated with the URIUpdate"
+  media: Media
+
+  "The owner of the Media"
+  owner: String
+
+  "The updater of the Media's URI"
+  updater: String
+
+  "The timestamp of the block the URIUpdate was created in"
+  createdAtTimestamp: DateTime! @index
+
+  "The number of the block the URIUpdate was created in"
+  createdAtBlockNumber: BigInt! @index
+}

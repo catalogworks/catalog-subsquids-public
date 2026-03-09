@@ -1,0 +1,46 @@
+table:
+  name: ask
+  schema: public
+object_relationships:
+  - name: ask_token
+    using:
+      foreign_key_constraint_on: token_id
+  - name: cnft
+    using:
+      manual_configuration:
+        column_mapping:
+          index_token_id: index
+          token_contract: token_contract
+        insertion_order: null
+        remote_table:
+          name: cnft
+          schema: public
+array_relationships:
+  - name: ask_canceled_events
+    using:
+      foreign_key_constraint_on:
+        column: ask_id
+        table:
+          name: ask_canceled_event
+          schema: public
+  - name: ask_created_events
+    using:
+      foreign_key_constraint_on:
+        column: ask_id
+        table:
+          name: ask_created_event
+          schema: public
+  - name: ask_filled_events
+    using:
+      foreign_key_constraint_on:
+        column: ask_id
+        table:
+          name: ask_filled_event
+          schema: public
+  - name: ask_price_updated_events
+    using:
+      foreign_key_constraint_on:
+        column: ask_id
+        table:
+          name: ask_price_updated_event
+          schema: public

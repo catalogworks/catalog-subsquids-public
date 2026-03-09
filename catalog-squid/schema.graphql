@@ -1,0 +1,208 @@
+type CatalogMetadata @entity {
+  id: ID! @index
+  "Metadata schema version (e.g catalog-20220222)"
+  version: String
+  "Metadata field for title"
+  title: String @index
+  "Metadata field for artis"
+  artist: String @index
+  "Metadata field for description"
+  description: String
+  "Metadata field for duration"
+  duration: BigDecimal @index
+  "Metadata field for MIME type"
+  mimeType: String 
+  "Metadata field for lossless audio"
+  losslessAudio: String
+  "Metadata field for image"
+  image: String
+  "Metadata field for name"
+  name: String @index
+  "Metadata field for external_url"
+  externalURL: String @index
+  "Metadat field for animation_url"
+  animationURL: String
+}
+
+
+type CNFT @entity {
+  "TokenId on the Catalog Shared Creator Contract"
+  id: ID!
+  "TokenId on the Catalog Shared Creator Contract"
+  tokenIndex: BigInt @index
+  "Explicit tokenID for the CNFT"
+  tokenId: String @index
+  "Explicit tokenContract for the CNFT"
+  tokenContract: String @index
+  "Transaction hash the token was created at"
+  createdAtTxHash: String @index
+  "Current owner of the token"
+  owner: String
+  "Creator address of the token"
+  creator: String @index
+  "URI of the tokens content"
+  contentURI: String
+  "SHA256 hash of the media content (formatted as a hex string"
+  contentHash: String @index
+  "URI of the tokens metadata"
+  metadataURI: String
+  "Tokens royalty payout address"
+  royaltyPayoutAddress: String @index
+  "Tokens royalty basis points (percentage)"
+  royaltyBPS: BigInt @index
+  "Timestamp at which the token was created"
+  createdAtTimestamp: DateTime @index
+  "Block number at which the token was created"
+  createdAtBlockNumber: BigInt @index
+  "Timestamp at which the token was burned"
+  burnedAtTimestamp: DateTime
+  "Block number at which the token was burned"
+  burnedAtBlockNumber: BigInt
+  "transaction hash at which the token was burned"
+  burnedAtTxHash: String
+  "List of transfers for this token"
+  transfers: [Transfer!]! @derivedFrom(field: "cnft")
+  "JSON metadata"
+  metadata: JSON 
+  catalogMetadata: CatalogMetadata @index
+}
+
+
+type Transfer @entity {
+  id: ID!
+  transferredAtTxHash: String! @index
+  cnft: CNFT!
+  from: String
+  to: String
+  transferredAtTimestamp: DateTime! @index
+  transferredAtBlockNumber: Int! @index
+
+}
+
+
+
+type MetadataUpdatedEvent @entity {
+  "<tokenId>-<transactionHash>-<logIndex>"
+  id: ID!
+  "Transaction hash for the metadata update"
+  updatedAtTxHash: String @index
+  "Previous metadataURI of the token"
+  from: String
+  "New metadataURI of the token"
+  to: String
+  "CNFT token being updated"
+  cnft: CNFT
+  "Owner of the token"
+  owner: String
+  "msg.sender of the transaction"
+  updater: String
+  "Timestamp of which this update was made"
+  updatedAtTimestamp: DateTime! @index
+  "Block number at which this update was made"
+  updatedAtBlockNumber: Int! @index
+}
+
+
+type ContentUpdatedEvent @entity {
+  "<tokenId>-<transactionHash>-<logIndex>"
+  id: ID!
+  "Transaction hash for the content update"
+  transactionHash: String! @index
+  "Previous contentURI of the token"
+  from: String
+  "New contentURI of the token"
+  to: String
+  "SHA256 Content hash of the new content (formatted as a hex string)"
+  contentHash: String
+  "CNFT token being updated"
+  cnft: CNFT!
+  "Owner of the token"
+  owner: String
+  "msg.sender of the transaction"
+  updater: String
+  "Timestamp of which this content update was made"
+  createdAtTimestamp: DateTime! @index
+  "Block number at which this content update was made"
+  createdAtBlockNumber: Int! @index
+}
+
+
+type RoyaltyUpdatedEvent @entity {
+  "<tokenId>-<transactionHash>-<logIndex>"
+  id: ID!
+  "Transaction hash for the royalty update"
+  transactionHash: String! @index
+  "Previous royaltyPayoutAddress of the token"
+  from: String
+  "New royaltyPayoutAddress of the token"
+  to: String
+  "CNFT token being updated"
+  cnft: CNFT!
+  "Owner of the token"
+  owner: String
+  "msg.sender of the transaction"
+  updater: String
+  "Timestamp of which this royalty update was made"
+  createdAtTimestamp: DateTime! @index
+  "Block number at which this royalty update was made"
+  createdAtBlockNumber: Int! @index
+}
+
+
+type MerkleRootUpdatedEvent @entity {
+  "<transactionHash>-<logIndex>"
+  id: ID!
+  "Transaction hash for the merkle root update"
+  transactionHash: String!
+  "Previous merkle root set on the contract"
+  from: String!
+  "New merkle root set on the contract"
+  to: String!
+  "msg.sender of the transaction"
+  updater: String!
+  "Timestamp of which this merkle root update was made"
+  createdAtTimestamp: BigInt!
+  "Block number at which this merkle root update was made"
+  createdAtBlockNumber: BigInt!
+}
+
+
+type UpgradedEvent @entity {
+  "<transactionHash>-<logIndex>"
+  id: ID!
+  "Transaction hash for the upgrade"
+  transactionHash: String!
+  "Previous contract implementation address"
+  from: String!
+  "New upgraded contract implementation address"
+  to: String!
+  "msg.sender of the transaction"
+  updater: String!
+  "Timestamp of which this upgrade was made"
+  createdAtTimestamp: BigInt!
+  "Block number at which this upgrade was made"
+  createdAtBlockNumber: BigInt!
+}
+
+
+type CreatorUpdatedEvent @entity {
+  "<transactionHash>-<logIndex>"
+  id: ID!
+  "Transaction hash for the creator update"
+  transactionHash: String @index
+  "Previous creator address"
+  from: String
+  "New creator address"
+  to: String
+  "msg.sender of the transaction"
+  updater: String
+  "Timestamp of which this creator update was made"
+  createdAtTimestamp: DateTime! @index
+  "Block number at which this creator update was made"
+  createdAtBlockNumber: Int! @index
+  cnft: CNFT
+}
+
+
+
+

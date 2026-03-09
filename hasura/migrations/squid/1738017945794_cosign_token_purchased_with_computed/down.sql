@@ -1,0 +1,3 @@
+REVOKE SELECT ON cosign_token FROM squidward_fdw_read;
+REVOKE SELECT ON cosign_token_purchased_with_computed FROM squidward_fdw_read;
+DROP VIEW IF EXISTS cosign_token_purchased_with_computed;

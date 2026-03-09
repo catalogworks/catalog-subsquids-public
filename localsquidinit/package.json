@@ -1,0 +1,23 @@
+{
+    "name": "localsquidinit",
+    "private": true,
+    "version": "0.0.1",
+    "description": "tool for obtaining fork init block # from dump file",
+    "scripts": {
+        "start": "ts-node index.ts"
+    },
+    "dependencies": {
+        "dockerode": "^3.3.5",
+        "pg": "^8.11.1",
+        "pg-promise": "^11.5.0",
+        "shelljs": "^0.8.5",
+        "wait-on": "^7.0.1"
+    },
+    "devDependencies": {
+        "@types/dockerode": "^3.3.19",
+        "@types/node": "^20.4.0",
+        "@types/pg": "^8.10.2",
+        "@types/shelljs": "^0.8.12",
+        "@types/wait-on": "^5.3.1"
+    }
+}

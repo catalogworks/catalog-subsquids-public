@@ -1,0 +1,10 @@
+table:
+  name: status
+  schema: catalog
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - height
+        - id
+      filter: {}

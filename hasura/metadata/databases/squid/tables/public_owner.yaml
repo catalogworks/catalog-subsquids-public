@@ -1,0 +1,25 @@
+table:
+  name: owner
+  schema: public
+array_relationships:
+  - name: cnfts
+    using:
+      foreign_key_constraint_on:
+        column: owner_id
+        table:
+          name: cnft
+          schema: public
+  - name: transfers
+    using:
+      foreign_key_constraint_on:
+        column: to_id
+        table:
+          name: transfer
+          schema: public
+  - name: transfersByFromId
+    using:
+      foreign_key_constraint_on:
+        column: from_id
+        table:
+          name: transfer
+          schema: public

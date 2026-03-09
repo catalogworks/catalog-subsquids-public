@@ -1,0 +1,37 @@
+table:
+  name: exchange_details
+  schema: public
+array_relationships:
+  - name: exchangeExecutedEventsByExchangeDetailsBId
+    using:
+      foreign_key_constraint_on:
+        column: exchange_details_b_id
+        table:
+          name: exchange_executed_event
+          schema: public
+  - name: exchange_executed_events
+    using:
+      foreign_key_constraint_on:
+        column: exchange_details_a_id
+        table:
+          name: exchange_executed_event
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - amount
+        - token_id
+        - token_contract
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - amount
+        - token_id
+        - token_contract
+      filter: {}
+      allow_aggregations: true

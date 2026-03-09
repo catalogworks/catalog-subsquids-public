@@ -1,0 +1,3 @@
+table:
+  name: auction_reserve_price_updated_event
+  schema: public

@@ -1,0 +1,8 @@
+export enum AudioMimeType {
+    AUDIO_X_AIFF = "AUDIO_X_AIFF",
+    AUDIO_AIFF = "AUDIO_AIFF",
+    AUDIO_WAV = "AUDIO_WAV",
+    AUDIO_X_WAV = "AUDIO_X_WAV",
+    AUDIO_FLAC = "AUDIO_FLAC",
+    AUDIO_X_FLAC = "AUDIO_X_FLAC",
+}

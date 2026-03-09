@@ -1,0 +1,1 @@
+DROP FUNCTION IF EXISTS public.update_address_column(text, text, integer);

@@ -1,0 +1,32 @@
+table:
+  name: usdc_fixed_price_controller_protocol_fee_bps_updated
+  schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - chain_id
+        - previous_protocol_fee_bps
+        - protocol_fee_bps
+        - updated_at_block_number
+        - contract_address
+        - from
+        - updated_at_tx_hash
+        - updated_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - chain_id
+        - previous_protocol_fee_bps
+        - protocol_fee_bps
+        - updated_at_block_number
+        - contract_address
+        - from
+        - updated_at_tx_hash
+        - updated_at_timestamp
+      filter: {}
+      allow_aggregations: true

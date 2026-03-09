@@ -1,0 +1,84 @@
+table:
+  name: cr_album
+  schema: public
+object_relationships:
+  - name: cr_contract
+    using:
+      foreign_key_constraint_on: release_contract_id
+array_relationships:
+  - name: cr_album_mint_config_updates
+    using:
+      manual_configuration:
+        column_mapping:
+          album_index: album_index
+          chain_id: chain_id
+          contract_address: release_contract_address
+        insertion_order: null
+        remote_table:
+          name: usdc_fixed_price_controller_album_mint_config_updated
+          schema: public
+  - name: cr_album_purchaseds
+    using:
+      foreign_key_constraint_on:
+        column: cr_album_id
+        table:
+          name: cr_album_purchased
+          schema: public
+computed_fields:
+  - name: cr_tokens
+    definition:
+      function:
+        name: get_cr_tokens_for_album
+        schema: public
+    comment: 'computed field for cr_tokens '
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - token_ids
+        - tokens
+        - id
+        - release_contract_id
+        - album_index
+        - album_price
+        - chain_id
+        - created_at_block_number
+        - total_amount_in_sales
+        - total_purchased
+        - total_value_received_by_artist
+        - total_value_received_by_platform
+        - total_value_received_by_referrals
+        - album_id
+        - album_payout_address
+        - contract_address
+        - created_at_tx_hash
+        - creator
+        - price_controller_contract
+        - created_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - token_ids
+        - tokens
+        - id
+        - release_contract_id
+        - album_index
+        - album_price
+        - chain_id
+        - created_at_block_number
+        - total_amount_in_sales
+        - total_purchased
+        - total_value_received_by_artist
+        - total_value_received_by_platform
+        - total_value_received_by_referrals
+        - album_id
+        - album_payout_address
+        - contract_address
+        - created_at_tx_hash
+        - creator
+        - price_controller_contract
+        - created_at_timestamp
+      filter: {}
+      allow_aggregations: true

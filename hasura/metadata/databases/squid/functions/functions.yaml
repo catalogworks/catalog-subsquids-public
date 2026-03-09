@@ -1,0 +1,5 @@
+- "!include public_current_v2_auction_for_token.yaml"
+- "!include public_current_v3_auction_for_token.yaml"
+- "!include public_get_cosign_token_collectors.yaml"
+- "!include public_get_cr_album_collectors.yaml"
+- "!include public_get_cr_token_collectors.yaml"

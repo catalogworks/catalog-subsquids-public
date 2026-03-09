@@ -1,0 +1,41 @@
+table:
+  name: cr_factory_initialized
+  schema: public
+object_relationships:
+  - name: cr_factory
+    using:
+      manual_configuration:
+        column_mapping:
+          chain_id: chain_id
+          factory_address: contract_address
+        insertion_order: null
+        remote_table:
+          name: cr_factory
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - chain_id
+        - initialized_at_block_number
+        - factory_address
+        - from
+        - initialized_at_tx_hash
+        - version
+        - initialized_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - chain_id
+        - initialized_at_block_number
+        - factory_address
+        - from
+        - initialized_at_tx_hash
+        - version
+        - initialized_at_timestamp
+      filter: {}
+      allow_aggregations: true

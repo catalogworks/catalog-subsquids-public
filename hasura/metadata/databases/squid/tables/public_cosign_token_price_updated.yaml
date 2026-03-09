@@ -1,0 +1,32 @@
+table:
+  name: cosign_token_price_updated
+  schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - chain_id
+        - cosign_token_price_updated_at_block_number
+        - new_price
+        - previous_price
+        - cosign_contract_address
+        - cosign_token_price_updated_at_tx_hash
+        - from
+        - cosign_token_price_updated_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - chain_id
+        - cosign_token_price_updated_at_block_number
+        - new_price
+        - previous_price
+        - cosign_contract_address
+        - cosign_token_price_updated_at_tx_hash
+        - from
+        - cosign_token_price_updated_at_timestamp
+      filter: {}
+      allow_aggregations: true

@@ -1,0 +1,80 @@
+table:
+  name: cr_album_purchased
+  schema: public
+object_relationships:
+  - name: cr_album
+    using:
+      foreign_key_constraint_on: cr_album_id
+  - name: cr_contract
+    using:
+      manual_configuration:
+        column_mapping:
+          chain_id: chain_id
+          contract_address: contract_address
+        insertion_order: null
+        remote_table:
+          name: cr_contract
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - cr_album_id
+        - id
+        - album_index
+        - amount
+        - chain_id
+        - purchased_at_block_number
+        - value
+        - value_received_by_artist
+        - value_received_by_platform
+        - value_received_by_referral0
+        - value_received_by_referral1
+        - album_id
+        - buyer
+        - contract_address
+        - purchased_at_tx_hash
+        - recipient
+        - referral0
+        - referral1
+        - purchased_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - cr_album_id
+        - id
+        - album_index
+        - amount
+        - chain_id
+        - purchased_at_block_number
+        - value
+        - value_received_by_artist
+        - value_received_by_platform
+        - value_received_by_referral0
+        - value_received_by_referral1
+        - album_id
+        - buyer
+        - contract_address
+        - purchased_at_tx_hash
+        - recipient
+        - referral0
+        - referral1
+        - purchased_at_timestamp
+      filter: {}
+      allow_aggregations: true
+event_triggers:
+  - name: cr_album_purchased
+    definition:
+      enable_manual: true
+      insert:
+        columns: '*'
+    retry_conf:
+      interval_sec: 30
+      num_retries: 2
+      timeout_sec: 60
+    webhook: '{{CATALOG_NOTIFICATIONS_URL}}/c2/releasepurchase/email'
+    headers:
+      - name: Authorization
+        value_from_env: CATALOG_NOTIFICATIONS_BEARER_HEADER_VALUE

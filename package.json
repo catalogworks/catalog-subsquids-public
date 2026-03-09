@@ -1,0 +1,35 @@
+{
+  "name": "catalog-subsquids",
+  "version": "1.0.0",
+  "description": "monorepo for subsquids",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "pnpm run build --workspaces --if-present",
+    "hasura-init": "doppler run -- hasura metadata apply && hasura migrate apply --all-databases hasura metadata reload",
+    "hasura-init:local": "doppler run --config dev_local -- hasura metadata apply && hasura migrate apply --all-databases hasura metadata reload",
+    "local-init": "doppler run --config dev_local --  pnpm run --prefix ./localsquidinit start",
+    "dcu-localf": "docker compose -f ./localfork.docker-compose.yaml up --build ",
+    "backup-dump-old": "doppler run --config dev_local -- bash ./hasura/backup-old.sh",
+    "docker-reset": "bash ./hasura/docker_reset.sh",
+    "dcu-localdb": "doppler run -- docker compose -f ./localdb.docker-compose.yaml up --build ",
+    "backup-dump": "doppler run --config prd -- bash ./hasura/backup.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/catalogworks/catalog-subsquids.git"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/catalogworks/catalog-subsquids#readme",
+  "workspaces": [
+    "localarchive",
+    "squiddb-tool",
+    "dashboard",
+    "pgcron",
+    "localsquidinit"
+  ],
+  "devDependencies": {
+    "@biomejs/biome": "1.8.3"
+  }
+}

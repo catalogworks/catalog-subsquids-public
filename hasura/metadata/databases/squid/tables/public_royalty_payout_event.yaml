@@ -1,0 +1,30 @@
+table:
+  name: royalty_payout_event
+  schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - amount
+        - block_number
+        - token_id
+        - recipient
+        - token_contract
+        - transaction_hash
+        - timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - amount
+        - block_number
+        - token_id
+        - recipient
+        - token_contract
+        - transaction_hash
+        - timestamp
+      filter: {}
+      allow_aggregations: true

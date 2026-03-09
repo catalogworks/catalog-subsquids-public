@@ -1,0 +1,158 @@
+table:
+  name: cr_contract
+  schema: public
+array_relationships:
+  - name: cr_album_purchaseds
+    using:
+      manual_configuration:
+        column_mapping:
+          chain_id: chain_id
+          contract_address: contract_address
+        insertion_order: null
+        remote_table:
+          name: cr_album_purchased
+          schema: public
+  - name: cr_albums
+    using:
+      foreign_key_constraint_on:
+        column: release_contract_id
+        table:
+          name: cr_album
+          schema: public
+  - name: cr_contract_createds
+    using:
+      manual_configuration:
+        column_mapping:
+          chain_id: chain_id
+          contract_address: created_address
+        insertion_order: null
+        remote_table:
+          name: cr_contract_created
+          schema: public
+  - name: cr_contract_permissions_updateds
+    using:
+      manual_configuration:
+        column_mapping:
+          chain_id: chain_id
+          contract_address: contract_address
+        insertion_order: null
+        remote_table:
+          name: cr_contract_permissions_updated
+          schema: public
+  - name: cr_contract_upgradeds
+    using:
+      manual_configuration:
+        column_mapping:
+          chain_id: chain_id
+          contract_address: contract_address
+        insertion_order: null
+        remote_table:
+          name: cr_contract_upgraded
+          schema: public
+  - name: cr_ownership_transfer_starteds
+    using:
+      manual_configuration:
+        column_mapping:
+          chain_id: chain_id
+          contract_address: contract_address
+        insertion_order: null
+        remote_table:
+          name: cr_ownership_transfer_started
+          schema: public
+  - name: cr_ownership_transferreds
+    using:
+      manual_configuration:
+        column_mapping:
+          chain_id: chain_id
+          contract_address: contract_address
+        insertion_order: null
+        remote_table:
+          name: cr_ownership_transferred
+          schema: public
+  - name: cr_token_purchaseds
+    using:
+      manual_configuration:
+        column_mapping:
+          chain_id: chain_id
+          contract_address: contract_address
+        insertion_order: null
+        remote_table:
+          name: cr_token_purchased
+          schema: public
+  - name: cr_tokens
+    using:
+      foreign_key_constraint_on:
+        column: release_contract_id
+        table:
+          name: cr_token
+          schema: public
+  - name: usdc_fixed_price_controller_album_mint_config_updateds
+    using:
+      foreign_key_constraint_on:
+        column: release_contract_id
+        table:
+          name: usdc_fixed_price_controller_album_mint_config_updated
+          schema: public
+  - name: usdc_fixed_price_controller_mint_config_updateds
+    using:
+      foreign_key_constraint_on:
+        column: release_contract_id
+        table:
+          name: usdc_fixed_price_controller_mint_config_updated
+          schema: public
+  - name: usdc_fixed_price_controller_referral_reward_toggleds
+    using:
+      foreign_key_constraint_on:
+        column: release_contract_id
+        table:
+          name: usdc_fixed_price_controller_referral_reward_toggled
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - is_referral_reward_enabled
+        - id
+        - contract_metadata
+        - chain_id
+        - created_at_block_number
+        - total_tokens
+        - total_value_received_by_artist
+        - total_value_received_by_platform
+        - total_value_received_by_referrals
+        - attributed_creator_address
+        - contract_address
+        - contract_name
+        - contract_uri
+        - created_at_tx_hash
+        - creator
+        - deployer_address
+        - implementation_address
+        - price_controller_contract
+        - created_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - is_referral_reward_enabled
+        - id
+        - contract_metadata
+        - chain_id
+        - created_at_block_number
+        - total_tokens
+        - total_value_received_by_artist
+        - total_value_received_by_platform
+        - total_value_received_by_referrals
+        - attributed_creator_address
+        - contract_address
+        - contract_name
+        - contract_uri
+        - created_at_tx_hash
+        - creator
+        - deployer_address
+        - implementation_address
+        - price_controller_contract
+        - created_at_timestamp
+      filter: {}
+      allow_aggregations: true

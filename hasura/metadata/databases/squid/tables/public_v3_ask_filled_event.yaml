@@ -1,0 +1,48 @@
+table:
+  name: v3_ask_filled_event
+  schema: public
+object_relationships:
+  - name: v3_ask
+    using:
+      foreign_key_constraint_on: ask_id
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - ask_id
+        - id
+        - block_number
+        - token_id
+        - buyer
+        - finder
+        - token_contract
+        - transaction_hash
+        - timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - ask_id
+        - id
+        - block_number
+        - token_id
+        - buyer
+        - finder
+        - token_contract
+        - transaction_hash
+        - timestamp
+      filter: {}
+      allow_aggregations: true
+event_triggers:
+  - name: v3_ask_filled
+    definition:
+      enable_manual: true
+    retry_conf:
+      interval_sec: 10
+      num_retries: 0
+      timeout_sec: 60
+    webhook: '{{CATALOG_APP_URL}}/api/emailer'
+    headers:
+      - name: password
+        value: based

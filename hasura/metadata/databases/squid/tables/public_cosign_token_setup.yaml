@@ -1,0 +1,38 @@
+table:
+  name: cosign_token_setup
+  schema: public
+object_relationships:
+  - name: cosign_token
+    using:
+      foreign_key_constraint_on: cosign_token_id
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - cosign_token_id
+        - id
+        - chain_id
+        - cosign_token_index
+        - referral_reward_percentage
+        - setup_at_block_number
+        - cosign_contract_address
+        - from
+        - setup_at_tx_hash
+        - setup_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - cosign_token_id
+        - id
+        - chain_id
+        - cosign_token_index
+        - referral_reward_percentage
+        - setup_at_block_number
+        - cosign_contract_address
+        - from
+        - setup_at_tx_hash
+        - setup_at_timestamp
+      filter: {}
+      allow_aggregations: true

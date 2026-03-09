@@ -1,0 +1,32 @@
+table:
+  name: transfer
+  schema: public
+object_relationships:
+  - name: cnft
+    using:
+      foreign_key_constraint_on: cnft_id
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - cnft_id
+        - id
+        - transferred_at_block_number
+        - from
+        - to
+        - transferred_at_tx_hash
+        - transferred_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - cnft_id
+        - id
+        - transferred_at_block_number
+        - from
+        - to
+        - transferred_at_tx_hash
+        - transferred_at_timestamp
+      filter: {}
+      allow_aggregations: true

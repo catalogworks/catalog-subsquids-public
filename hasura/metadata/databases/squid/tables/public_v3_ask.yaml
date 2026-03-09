@@ -1,0 +1,96 @@
+table:
+  name: v3_ask
+  schema: public
+object_relationships:
+  - name: token
+    using:
+      manual_configuration:
+        column_mapping:
+          token_contract: token_contract
+          token_id: token_index
+        insertion_order: null
+        remote_table:
+          name: token
+          schema: public
+array_relationships:
+  - name: v3_ask_canceled_events
+    using:
+      foreign_key_constraint_on:
+        column: ask_id
+        table:
+          name: v3_ask_canceled_event
+          schema: public
+  - name: v3_ask_created_events
+    using:
+      foreign_key_constraint_on:
+        column: ask_id
+        table:
+          name: v3_ask_created_event
+          schema: public
+  - name: v3_ask_filled_events
+    using:
+      foreign_key_constraint_on:
+        column: ask_id
+        table:
+          name: v3_ask_filled_event
+          schema: public
+  - name: v3_ask_price_updated_events
+    using:
+      foreign_key_constraint_on:
+        column: ask_id
+        table:
+          name: v3_ask_price_updated_event
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - status
+        - amount
+        - canceled_at_block_number
+        - created_at_block_number
+        - finalized_at_block_number
+        - finders_fee_bps
+        - token_id
+        - token_index
+        - buyer
+        - canceled_at_tx_hash
+        - created_at_tx_hash
+        - currency_address
+        - finalized_at_tx_hash
+        - finder
+        - seller
+        - seller_funds_recipient
+        - token_contract
+        - canceled_at_timestamp
+        - created_at_timestamp
+        - finalized_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - status
+        - amount
+        - canceled_at_block_number
+        - created_at_block_number
+        - finalized_at_block_number
+        - finders_fee_bps
+        - token_id
+        - token_index
+        - buyer
+        - canceled_at_tx_hash
+        - created_at_tx_hash
+        - currency_address
+        - finalized_at_tx_hash
+        - finder
+        - seller
+        - seller_funds_recipient
+        - token_contract
+        - canceled_at_timestamp
+        - created_at_timestamp
+        - finalized_at_timestamp
+      filter: {}
+      allow_aggregations: true

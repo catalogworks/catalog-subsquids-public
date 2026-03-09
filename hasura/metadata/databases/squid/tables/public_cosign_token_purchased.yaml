@@ -1,0 +1,83 @@
+table:
+  name: cosign_token_purchased
+  schema: public
+object_relationships:
+  - name: cosign_token
+    using:
+      foreign_key_constraint_on: cosign_token_id
+computed_fields:
+  - name: l1_token_address
+    definition:
+      function:
+        name: cosign_token_purchased_l1_token_address
+        schema: public
+  - name: l1_token_id
+    definition:
+      function:
+        name: cosign_token_purchased_l1_token_id
+        schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - cosign_token_id
+        - id
+        - amount
+        - chain_id
+        - cosign_token_index
+        - purchased_at_block_number
+        - referral_reward_percentage
+        - value
+        - value_received_by_artist
+        - value_received_by_platform
+        - value_received_by_referral0
+        - value_received_by_referral1
+        - buyer
+        - cosign_contract_address
+        - from
+        - purchased_at_tx_hash
+        - recipient
+        - referral0
+        - referral1
+        - purchased_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - cosign_token_id
+        - id
+        - amount
+        - chain_id
+        - cosign_token_index
+        - purchased_at_block_number
+        - referral_reward_percentage
+        - value
+        - value_received_by_artist
+        - value_received_by_platform
+        - value_received_by_referral0
+        - value_received_by_referral1
+        - buyer
+        - cosign_contract_address
+        - from
+        - purchased_at_tx_hash
+        - recipient
+        - referral0
+        - referral1
+        - purchased_at_timestamp
+      filter: {}
+      allow_aggregations: true
+event_triggers:
+  - name: cs_token_purchased
+    definition:
+      enable_manual: false
+      insert:
+        columns: '*'
+    retry_conf:
+      interval_sec: 30
+      num_retries: 2
+      timeout_sec: 60
+    webhook: '{{CATALOG_NOTIFICATIONS_URL}}/c2/cosign/trackpurchase/email'
+    headers:
+      - name: Authorization
+        value_from_env: CATALOG_NOTIFICATIONS_BEARER_HEADER_VALUE

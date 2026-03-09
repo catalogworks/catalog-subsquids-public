@@ -1,0 +1,23 @@
+manifestVersion: subsquid.io/v0.1
+name: cosigns-squid
+version: 1
+description: 'The very first evm squid from manifest  '
+build: 
+deploy:
+  secrets:
+    - RPC_ENDPOINT
+  addons:
+    postgres: 
+  processor:
+    - name: opsepolia-processor
+      cmd:
+        - sqd
+        - process:op-sepolia
+    - name: opmainnet-processor
+      cmd: 
+        - sqd
+        - process:op-mainnet
+  api:
+    cmd:
+      - sqd
+      - serve:prod

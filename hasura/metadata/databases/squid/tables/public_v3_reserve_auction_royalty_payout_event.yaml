@@ -1,0 +1,3 @@
+table:
+  name: v3_reserve_auction_royalty_payout_event
+  schema: public

@@ -1,0 +1,11 @@
+table:
+  name: auction_token
+  schema: public
+array_relationships:
+  - name: auctions
+    using:
+      foreign_key_constraint_on:
+        column: token_id
+        table:
+          name: auction
+          schema: public

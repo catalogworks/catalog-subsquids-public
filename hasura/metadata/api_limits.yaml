@@ -1,0 +1,21 @@
+depth_limit:
+  global: 20
+  per_role:
+    anonymous: 100
+disabled: false
+node_limit:
+  global: 2000
+  per_role:
+    anonymous: 100
+rate_limit:
+  global:
+    max_reqs_per_min: 69
+    unique_params: null
+  per_role:
+    anonymous:
+      max_reqs_per_min: 1000
+      unique_params: null
+time_limit:
+  global: 30
+  per_role:
+    anonymous: 100

@@ -1,0 +1,58 @@
+table:
+  name: cr_token_transfer_single
+  schema: public
+object_relationships:
+  - name: cr_contract
+    using:
+      manual_configuration:
+        column_mapping:
+          chain_id: chain_id
+          contract_address: contract_address
+        insertion_order: null
+        remote_table:
+          name: cr_contract
+          schema: public
+  - name: cr_token
+    using:
+      manual_configuration:
+        column_mapping:
+          chain_id: chain_id
+          contract_address: contract_address
+          token_index: token_index
+        insertion_order: null
+        remote_table:
+          name: cr_token
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - amount
+        - chain_id
+        - token_index
+        - transferred_at_block_number
+        - contract_address
+        - from
+        - to
+        - token_id
+        - transferred_at_tx_hash
+        - transferred_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - amount
+        - chain_id
+        - token_index
+        - transferred_at_block_number
+        - contract_address
+        - from
+        - to
+        - token_id
+        - transferred_at_tx_hash
+        - transferred_at_timestamp
+      filter: {}
+      allow_aggregations: true

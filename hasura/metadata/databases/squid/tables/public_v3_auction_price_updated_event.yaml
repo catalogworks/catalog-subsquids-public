@@ -1,0 +1,42 @@
+table:
+  name: v3_auction_price_updated_event
+  schema: public
+object_relationships:
+  - name: v3_auction
+    using:
+      foreign_key_constraint_on: auction_id
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - auction_id
+        - id
+        - amount
+        - block_number
+        - prev_amount
+        - reserve_price
+        - token_index
+        - sender
+        - token_contract
+        - token_id
+        - transaction_hash
+        - timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - auction_id
+        - id
+        - amount
+        - block_number
+        - prev_amount
+        - reserve_price
+        - token_index
+        - sender
+        - token_contract
+        - token_id
+        - transaction_hash
+        - timestamp
+      filter: {}
+      allow_aggregations: true

@@ -1,0 +1,46 @@
+table:
+  name: token_transfer_event
+  schema: public
+object_relationships:
+  - name: token
+    using:
+      foreign_key_constraint_on: token_id
+array_relationships:
+  - name: tokens
+    using:
+      foreign_key_constraint_on:
+        column: created_at_transfer_event_id
+        table:
+          name: token
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - id
+        - token_id
+        - block_number
+        - token_index
+        - address
+        - from
+        - to
+        - token_contract
+        - transaction_hash
+        - block_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - id
+        - token_id
+        - block_number
+        - token_index
+        - address
+        - from
+        - to
+        - token_contract
+        - transaction_hash
+        - block_timestamp
+      filter: {}
+      allow_aggregations: true

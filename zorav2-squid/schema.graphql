@@ -1,0 +1,260 @@
+type V2Auction @entity {
+  "Auction identifier id"
+  id: ID!
+  "auction id"
+  auctionId: BigInt! @index
+  "Token ID"
+  tokenId: BigInt! @index
+  "Token ID index"
+  tokenIndex: BigInt @index
+  "Token Contract"
+  tokenContract: String! @index
+  "Approval state"
+  approved: Boolean @index
+  "the current bid amount (aka amount)"
+  currentBidAmount: BigInt @index
+  "Duration"
+  duration: BigInt @index
+  "First bid time"
+  firstBidTimestamp: DateTime @index
+  "Auction reserve price"
+  reservePrice: BigInt @index
+  "curator fee bps"
+  curatorFeePercentage: BigInt @index
+  "the owner of the token (aka owner)"
+  seller: String @index
+  "current bidder on the auction (aka bidder)"
+  currentBidder: String @index
+  "curator of the auction"
+  curator: String @index
+  "currency used for auction (aka auctioncurrency)"
+  currencyAddress: String @index
+  "timestamp at which auction was created"
+  createdAtTimestamp: DateTime @index
+  "block number at which auction was created"
+  createdAtBlockNumber: BigInt @index
+  "transaction hash at which auction was created"
+  createdAtTxHash: String @index
+  "auction status"
+  status: V2StatusType! @index
+  "current bid"
+  currentBid: V2Bid @index
+  "previous bids"
+  previousBids: [V2Bid!] @derivedFrom(field: "auction")
+  "time when auction was ended"
+  finalizedAtTimestamp: DateTime @index
+  "block number when auction was ended"
+  finalizedAtBlockNumber: BigInt @index
+  "transaction hash when auction was finalized"
+  finalizedAtTxHash: String @index
+  "expected end time"
+  expectedEndTimestamp: DateTime @index
+  "approved at timestamp"
+  approvedAtTimestamp: DateTime @index
+  "approved at block number"
+  approvedAtBlockNumber: BigInt @index
+  "approved at transaction hash"
+  approvedAtTxHash: String @index
+  "cancelled at timestamp"
+  canceledAtTimestamp: DateTime @index
+  "cancelled at block number"
+  canceledAtBlockNumber: BigInt @index
+  "cancelled at transaction hash"
+  canceledAtTxHash: String @index
+  "auction winner"
+  winner: String @index
+}
+
+type V2Bid @entity {
+  "<auctionId>-<txHash>-<logIndex>"
+  id: ID!
+  "Auction associated with this bid"
+  auction: V2Auction!
+  "amount of bid"
+  amount: BigInt! @index
+  "bidder"
+  bidder: String! @index
+  "timestamp at which bid was created"
+  createdAtTimestamp: DateTime! @index
+  "block number at which bid was created"
+  createdAtBlockNumber: BigInt! @index
+  "created at transaction hash"
+  createdAtTxHash: String! @index
+  "bid status"
+  status: V2StatusType @index
+  "first bid?"
+  firstBid: Boolean! @index
+  "extended?"
+  extended: Boolean! @index
+  "timestamp at which the bid was canceled"
+  canceledAtTimestamp: DateTime @index
+  "block number at which the bid was canceled"
+  canceledAtBlockNumber: BigInt @index
+  "transaction hash at which the bid was canceled"
+  canceledAtTxHash: String @index
+}
+
+type V2AuctionCreatedEvent @entity {
+  "auction id"
+  id: ID!
+  "auction id"
+  auctionId: BigInt! @index
+  "token id"
+  tokenId: BigInt! @index
+  "token contract"
+  tokenContract: String! @index
+  "auction duration"
+  duration: BigInt!
+  "auction reserve price"
+  reservePrice: BigInt!
+  "token owner"
+  tokenOwner: String!
+  "curator address"
+  curator: String!
+  "curator fee percentage"
+  curatorFeePercentage: BigInt!
+  "auction currency"
+  auctionCurrency: String!
+  "block timestamp at which auction was created"
+  blockTimestamp: DateTime!
+  "block number at which auction was created"
+  blockNumber: BigInt!
+  "transaction hash"
+  txHash: String!
+}
+
+type V2AuctionApprovalUpdatedEvent @entity {
+  "auction id"
+  id: ID!
+  "token id"
+  tokenId: BigInt! @index
+  "token contract"
+  tokenContract: String! @index
+  "approval state"
+  approved: Boolean!
+  "block timestamp at which approval was updated"
+  blockTimestamp: DateTime!
+  "block number at which approval was updated"
+  blockNumber: BigInt!
+  "transaction hash"
+  txHash: String!
+}
+
+type V2AuctionReservePriceUpdatedEvent @entity {
+  "auction id"
+  id: ID!
+  "token id"
+  tokenId: BigInt! @index
+  "token contract"
+  tokenContract: String! @index
+  "reserve price"
+  reservePrice: BigInt!
+  "block timestamp at which reserve price was updated"
+  blockTimestamp: DateTime!
+  "block number at which reserve price was updated"
+  blockNumber: BigInt!
+  "transaction hash"
+  txHash: String!
+  "auction ID"
+  auctionId: BigInt! @index
+}
+
+type V2AuctionBidEvent @entity {
+  "auction id"
+  id: ID!
+  "token id"
+  tokenId: BigInt! @index
+  "token contract"
+  tokenContract: String! @index
+  "sender address"
+  sender: String!
+  "msg value"
+  value: BigInt!
+  "first bid?"
+  firstBid: Boolean!
+  "extended?"
+  extended: Boolean!
+  "block timestamp at which bid was made"
+  blockTimestamp: DateTime!
+  "block number at which bid was made"
+  blockNumber: BigInt!
+  "transaction hash"
+  txHash: String!
+  "auction ID"
+  auctionId: BigInt! @index
+}
+
+type V2AuctionDurationExtendedEvent @entity {
+  "auction id"
+  id: ID!
+  "token id"
+  tokenId: BigInt! @index
+  "token contract"
+  tokenContract: String! @index
+  "auction duration"
+  duration: BigInt!
+  "block timestamp at which duration was extended"
+  blockTimestamp: DateTime!
+  "block number at which duration was extended"
+  blockNumber: BigInt!
+  "transaction hash"
+  txHash: String!
+  "auction ID"
+  auctionId: BigInt! @index
+}
+
+type V2AuctionEndedEvent @entity {
+  "auction id"
+  id: ID!
+  "token id"
+  tokenId: BigInt!
+  "token contract"
+  tokenContract: String!
+  "token owner"
+  tokenOwner: String!
+  "curator"
+  curator: String!
+  "winner"
+  winner: String!
+  "amount"
+  amount: BigInt!
+  "curator fee"
+  curatorFee: BigInt!
+  "auction currency"
+  auctionCurrency: String!
+  "block timestamp at which auction was ended"
+  blockTimestamp: DateTime! @index
+  "block number at which auction was ended"
+  blockNumber: BigInt! @index
+  "transaction hash"
+  txHash: String! @index
+  "auction ID"
+  auctionId: BigInt! @index
+}
+
+type V2AuctionCanceledEvent @entity {
+  "auction id"
+  id: ID!
+  "token id"
+  tokenId: BigInt!
+  "token contract"
+  tokenContract: String!
+  "token owner"
+  tokenOwner: String
+  "block timestamp at which auction was canceled"
+  blockTimestamp: DateTime! @index
+  "block number at which auction was canceled"
+  blockNumber: BigInt! @index
+  "transaction hash"
+  txHash: String! @index
+  "auction ID"
+  auctionId: BigInt! @index
+}
+
+enum V2StatusType {
+  CREATED
+  PENDING
+  ACTIVE
+  CANCELED
+  FINALIZED
+}

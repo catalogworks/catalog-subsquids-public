@@ -1,0 +1,146 @@
+table:
+  name: cnft
+  schema: public
+object_relationships:
+  - name: catalogMetadata
+    using:
+      foreign_key_constraint_on: catalog_metadata_id
+array_relationships:
+  - name: content_updated_events
+    using:
+      foreign_key_constraint_on:
+        column: cnft_id
+        table:
+          name: content_updated_event
+          schema: public
+  - name: creator_updated_events
+    using:
+      foreign_key_constraint_on:
+        column: cnft_id
+        table:
+          name: creator_updated_event
+          schema: public
+  - name: metadata_updated_events
+    using:
+      foreign_key_constraint_on:
+        column: cnft_id
+        table:
+          name: metadata_updated_event
+          schema: public
+  - name: royalty_updated_events
+    using:
+      foreign_key_constraint_on:
+        column: cnft_id
+        table:
+          name: royalty_updated_event
+          schema: public
+  - name: transfers
+    using:
+      foreign_key_constraint_on:
+        column: cnft_id
+        table:
+          name: transfer
+          schema: public
+  - name: v2auctions
+    using:
+      manual_configuration:
+        column_mapping:
+          token_contract: token_contract
+          token_index: token_index
+        insertion_order: null
+        remote_table:
+          name: v2_auction
+          schema: public
+  - name: v3asks
+    using:
+      manual_configuration:
+        column_mapping:
+          token_contract: token_contract
+          token_index: token_index
+        insertion_order: null
+        remote_table:
+          name: v3_ask
+          schema: public
+  - name: v3auctions
+    using:
+      manual_configuration:
+        column_mapping:
+          token_contract: token_contract
+          token_index: token_index
+        insertion_order: null
+        remote_table:
+          name: v3_auction
+          schema: public
+  - name: v3offers
+    using:
+      manual_configuration:
+        column_mapping:
+          token_contract: token_contract
+          token_index: token_id
+        insertion_order: null
+        remote_table:
+          name: v3_offer
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - catalog_metadata_id
+        - id
+        - metadata
+        - burned_at_block_number
+        - created_at_block_number
+        - royalty_bps
+        - token_index
+        - burned_at_tx_hash
+        - content_hash
+        - content_uri
+        - created_at_tx_hash
+        - creator
+        - metadata_uri
+        - owner
+        - royalty_payout_address
+        - token_contract
+        - token_id
+        - burned_at_timestamp
+        - created_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - catalog_metadata_id
+        - id
+        - metadata
+        - burned_at_block_number
+        - created_at_block_number
+        - royalty_bps
+        - token_index
+        - burned_at_tx_hash
+        - content_hash
+        - content_uri
+        - created_at_tx_hash
+        - creator
+        - metadata_uri
+        - owner
+        - royalty_payout_address
+        - token_contract
+        - token_id
+        - burned_at_timestamp
+        - created_at_timestamp
+      filter: {}
+      allow_aggregations: true
+event_triggers:
+  - name: new_cnft_minted
+    definition:
+      enable_manual: true
+      insert:
+        columns: '*'
+    retry_conf:
+      interval_sec: 10
+      num_retries: 0
+      timeout_sec: 60
+    webhook: '{{COSIGN_TOKEN_WORKER_URL}}/eventReceiver'
+    headers:
+      - name: Authorization
+        value_from_env: COSIGN_TOKEN_WORKER_BEARER_HEADER_VALUE

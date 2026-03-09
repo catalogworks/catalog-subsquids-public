@@ -1,0 +1,3 @@
+table:
+  name: auction_duration_extended_event
+  schema: public

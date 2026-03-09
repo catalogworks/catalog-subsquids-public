@@ -1,0 +1,3 @@
+table:
+  name: auction_ended_event
+  schema: public

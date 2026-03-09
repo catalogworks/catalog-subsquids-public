@@ -1,0 +1,289 @@
+enum V3AskStatus {
+  CREATED
+  CANCELED
+  FINALIZED
+}
+
+enum V3OfferStatus {
+  CREATED
+  CANCELED
+  FINALIZED
+}
+
+type V3Ask @entity {
+  "Ask id"
+  id: ID!
+  "ask currency address"
+  currencyAddress: String! @index
+  "ask price"
+  amount: BigInt! @index
+  "buyer address"
+  buyer: String @index
+  "finder address"
+  finder: String @index
+  "finder fee in BPS"
+  findersFeeBps: BigInt @index
+  "seller address"
+  seller: String! @index
+  "seller funds recipient"
+  sellerFundsRecipient: String! @index
+  "ask status"
+  status: V3AskStatus! @index
+  "token contract"
+  tokenContract: String! @index
+  "token id"
+  tokenId: BigInt! @index
+  "timestamp at which ask was created"
+  createdAtTimestamp: DateTime! @index
+  "block number at which ask was created"
+  createdAtBlockNumber: BigInt! @index
+  "transaction hash at which ask was created"
+  createdAtTxHash: String! @index
+  "timestamp at which ask was finalize"
+  finalizedAtTimestamp: DateTime @index
+  "block number at which ask was finalized"
+  finalizedAtBlockNumber: BigInt @index
+  "transaction hash at which ask was finalized"
+  finalizedAtTxHash: String @index
+  "timestamp at which ask was canceled"
+  canceledAtTimestamp: DateTime @index
+  "block number at which ask was canceled"
+  canceledAtBlockNumber: BigInt @index
+  "transaction hash at which ask was canceled"
+  canceledAtTxHash: String @index
+  tokenIndex: BigInt @index
+}
+
+type V3Offer @entity {
+  "offer id"
+  id: ID!
+  "offer currency address"
+  currencyAddress: String! @index
+  "offer price"
+  amount: BigInt! @index
+  "offerer address"
+  offerer: String! @index
+  "finders fee in BPS"
+  findersFeeBPS: BigInt @index
+  "token contract"
+  tokenContract: String! @index
+  "token id"
+  tokenId: BigInt! @index
+  "timestamp at which offer was created"
+  createdAtTimestamp: DateTime! @index
+  "block number at which offer was created"
+  createdAtBlockNumber: BigInt! @index
+  "transaction hash at which offer was created"
+  createdAtTxHash: String! @index
+  "timestamp at which offer was finalized"
+  finalizedAtTimestamp: DateTime @index
+  "block number at which offer was finalized"
+  finalizedAtBlockNumber: BigInt @index
+  "transaction hash at which offer was finalized"
+  finalizedAtTxHash: String @index
+  "timestamp at which offer was canceled"
+  canceledAtTimestamp: DateTime @index
+  "block number at which offer was canceled"
+  canceledAtBlockNumber: BigInt @index
+  "transaction hash at which offer was canceled"
+  canceledAtTxHash: String @index
+  tokenIndex: BigInt @index
+  status: V3OfferStatus! @index
+}
+
+type V3OfferCreatedEvent @entity {
+  id: ID!
+  "tokenContract"
+  tokenContract: String!
+  "tokenId"
+  tokenId: BigInt!
+  "offer object"
+  offer: V3Offer!
+  "block timestamp at which offer was created"
+  timestamp: DateTime! @index
+  "block number at which offer was created"
+  blockNumber: BigInt! @index
+  "transaction hash"
+  transactionHash: String! @index
+}
+
+type V3OfferUpdatedEvent @entity {
+  id: ID!
+  "tokenContract"
+  tokenContract: String!
+  "tokenId"
+  tokenId: BigInt!
+  "offer object"
+  offer: V3Offer!
+  "block timestamp at which offer was updated"
+  timestamp: DateTime! @index
+  "block number at which offer was updated"
+  blockNumber: BigInt! @index
+  "transaction hash"
+  transactionHash: String! @index
+  "amount updated to"
+  amount: BigInt! @index
+  "amount updated from"
+  prevAmount: BigInt! @index
+}
+
+type V3OfferCanceledEvent @entity {
+  id: ID!
+  "tokenContract"
+  tokenContract: String!
+  "tokenId"
+  tokenId: BigInt!
+  "offer object"
+  offer: V3Offer!
+  "block timestamp at which offer was canceled"
+  timestamp: DateTime! @index
+  "block number at which offer was canceled"
+  blockNumber: BigInt! @index
+  "transaction hash"
+  transactionHash: String! @index
+}
+
+type V3OfferFilledEvent @entity {
+  id: ID!
+  "tokenContract"
+  tokenContract: String!
+  "tokenId"
+  tokenId: BigInt!
+  "taker address (who filled the offer)"
+  seller: String
+  "finder address"
+  finder: String
+  "offer object"
+  offer: V3Offer!
+  "block timestamp at which offer was filled"
+  timestamp: DateTime! @index
+  "block number at which offer was filled"
+  blockNumber: BigInt! @index
+  "transaction hash"
+  transactionHash: String! @index
+}
+
+type V3AskCreatedEvent @entity {
+  "event id"
+  id: ID!
+  "tokenContract"
+  tokenContract: String!
+  "tokenId"
+  tokenId: BigInt!
+  "ask object"
+  ask: V3Ask!
+  "block timestamp at which ask was created"
+  timestamp: DateTime! @index
+  "block number at which ask was created"
+  blockNumber: BigInt! @index
+  "transaction hash"
+  transactionHash: String! @index
+}
+
+type V3AskPriceUpdatedEvent @entity {
+  "event id"
+  id: ID!
+  "tokenContract"
+  tokenContract: String!
+  "tokenId"
+  tokenId: BigInt!
+  "ask object"
+  ask: V3Ask!
+  "block timestamp at which ask price was updated"
+  timestamp: DateTime! @index
+  "block number at which ask price was updated"
+  blockNumber: BigInt! @index
+  "transaction hash"
+  transactionHash: String! @index
+  "amount updated to"
+  amount: BigInt! @index
+  "amount updated from"
+  prevAmount: BigInt! @index
+}
+
+type V3AskCanceledEvent @entity {
+  "event id"
+  id: ID!
+  "tokenContract"
+  tokenContract: String!
+  "tokenId"
+  tokenId: BigInt!
+  "ask object"
+  ask: V3Ask!
+  "block timestamp at which ask was canceled"
+  timestamp: DateTime! @index
+  "block number at which ask was canceled"
+  blockNumber: BigInt! @index
+  "transaction hash"
+  transactionHash: String! @index
+}
+
+type V3AskFilledEvent @entity {
+  "event id"
+  id: ID!
+  "tokenContract"
+  tokenContract: String!
+  "token id"
+  tokenId: BigInt!
+  "buyer address"
+  buyer: String
+  "finder address"
+  finder: String
+  "ask object"
+  ask: V3Ask!
+  "block timestamp at which ask was filled"
+  timestamp: DateTime! @index
+  "block number at which ask was filled"
+  blockNumber: BigInt! @index
+  "transaction hash"
+  transactionHash: String! @index
+}
+
+type ExchangeDetails @entity {
+  "exhange id"
+  id: ID!
+  "token contract"
+  tokenContract: String!
+  "token id"
+  tokenId: BigInt!
+  "amount"
+  amount: BigInt!
+}
+
+type ExchangeExecutedEvent @entity {
+  "event id"
+  id: ID!
+  "user a"
+  userA: String!
+  "user b"
+  userB: String!
+  "exchange details a"
+  exchangeDetailsA: ExchangeDetails!
+  "exchange details b"
+  exchangeDetailsB: ExchangeDetails!
+  "block timestamp at which exchange was executed"
+  timestamp: DateTime!
+  "block number at which exchange was executed"
+  blockNumber: BigInt!
+  "transaction hash"
+  transactionHash: String!
+}
+
+type RoyaltyPayoutEvent @entity {
+  "event id"
+  id: ID!
+  "token contract"
+  tokenContract: String!
+  "token id"
+  tokenId: BigInt!
+  "recipient"
+  recipient: String!
+  "amount"
+  amount: BigInt!
+  "block timestamp at which royalty was paid"
+  timestamp: DateTime! @index
+  "block number at which royalty was paid"
+  blockNumber: BigInt! @index
+  "transaction hash"
+  transactionHash: String! @index
+}

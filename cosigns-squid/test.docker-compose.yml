@@ -1,0 +1,46 @@
+version: "3"
+
+services:
+
+  processor-1:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    # network_mode: "host"
+    networks:
+      - hasura-network
+    environment:
+      - DB_NAME=squid
+      - DB_PORT=5432
+      - DB_HOST=squid-postgres0
+      - DB_PASS=postgres
+      - GQL_PORT=4350
+      - RPC_ENDPOINT_BASE_SEPOLIA=${RPC_ENDPOINT}
+    ports:
+      # prometheus metrics exposed at port 3000
+      - "3003:3000"
+    command: [ "sqd", "process:prod:base-sepolia" ]
+
+  processor-2:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    # network_mode: "host"
+    networks:
+      - hasura-network
+    environment:
+      - DB_NAME=squid
+      - DB_PORT=5432
+      - DB_HOST=squid-postgres0
+      - DB_PASS=postgres
+      - GQL_PORT=4351
+      - RPC_ENDPOINT_BASE_MAINNET=${RPC_ENDPOINT}
+    ports:
+      # prometheus metrics exposed at port 3000
+      - "3004:3000"
+    command: [ "sqd", "process:prod:base-mainnet" ]
+
+networks:
+  hasura-network:
+    external: true
+    name: hasura_network

@@ -1,0 +1,64 @@
+table:
+  name: v2_bid
+  schema: public
+object_relationships:
+  - name: v2_auction
+    using:
+      foreign_key_constraint_on: auction_id
+array_relationships:
+  - name: v2_auctions
+    using:
+      foreign_key_constraint_on:
+        column: current_bid_id
+        table:
+          name: v2_auction
+          schema: public
+select_permissions:
+  - role: anonymous
+    permission:
+      columns:
+        - extended
+        - first_bid
+        - auction_id
+        - id
+        - status
+        - amount
+        - created_at_block_number
+        - canceled_at_block_number
+        - bidder
+        - created_at_tx_hash
+        - canceled_at_tx_hash
+        - created_at_timestamp
+        - canceled_at_timestamp
+      filter: {}
+      allow_aggregations: true
+  - role: self
+    permission:
+      columns:
+        - extended
+        - first_bid
+        - auction_id
+        - id
+        - status
+        - amount
+        - canceled_at_block_number
+        - created_at_block_number
+        - bidder
+        - canceled_at_tx_hash
+        - created_at_tx_hash
+        - canceled_at_timestamp
+        - created_at_timestamp
+      filter: {}
+      allow_aggregations: true
+event_triggers:
+  - name: v2_auction_bid
+    definition:
+      enable_manual: true
+    retry_conf:
+      interval_sec: 10
+      num_retries: 0
+      timeout_sec: 60
+    webhook: '{{CATALOG_APP_URL}}/api/emailer'
+    headers:
+      - name: password
+        value: based
